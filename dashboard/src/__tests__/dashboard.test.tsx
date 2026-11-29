@@ -99,7 +99,9 @@ describe("Taptap Responder Dashboard", () => {
     const { repo, updateSpy } = makeFakeRepo({ role: "responder", reports: [crit1, crit2] });
 
     render(<App repo={repo} />);
-    await waitFor(() => expect(screen.getByText("First")).toBeTruthy());
+    await waitFor(() =>
+      expect(screen.getByText("First").closest("li")?.getAttribute("data-selected")).toBe("true"),
+    );
 
     // Move down to Second with 'j', then press 'a' to acknowledge it
     fireEvent.keyDown(window, { key: "j" });
