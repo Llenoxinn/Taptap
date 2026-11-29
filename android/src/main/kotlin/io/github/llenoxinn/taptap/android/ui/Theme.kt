@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -226,6 +227,70 @@ fun SettingsGearIcon(tint: Color, modifier: Modifier = Modifier.size(24.dp)) {
             val ex = cx + (toothOuter * cos(angle)).toFloat()
             val ey = cy + (toothOuter * sin(angle)).toFloat()
             drawLine(color = tint, start = Offset(sx, sy), end = Offset(ex, ey), strokeWidth = strokePx, cap = StrokeCap.Round)
+        }
+    }
+}
+
+/** Vector check-in-shield icon for "I'm safe" CTA. */
+@Composable
+fun CheckShieldIcon(tint: Color, modifier: Modifier = Modifier.size(20.dp)) {
+    Canvas(modifier = modifier) {
+        val stroke = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+        val shield = Path().apply {
+            moveTo(size.width * 0.5f, size.height * 0.08f)
+            lineTo(size.width * 0.88f, size.height * 0.24f)
+            lineTo(size.width * 0.84f, size.height * 0.62f)
+            lineTo(size.width * 0.5f, size.height * 0.92f)
+            lineTo(size.width * 0.16f, size.height * 0.62f)
+            lineTo(size.width * 0.12f, size.height * 0.24f)
+            close()
+        }
+        drawPath(shield, color = tint, style = stroke)
+        val check = Path().apply {
+            moveTo(size.width * 0.34f, size.height * 0.52f)
+            lineTo(size.width * 0.46f, size.height * 0.64f)
+            lineTo(size.width * 0.68f, size.height * 0.40f)
+        }
+        drawPath(check, color = tint, style = stroke)
+    }
+}
+
+/** Vector right chevron for tappable list rows. */
+@Composable
+fun ChevronRightIcon(tint: Color, modifier: Modifier = Modifier.size(18.dp)) {
+    Canvas(modifier = modifier) {
+        val stroke = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+        val path = Path().apply {
+            moveTo(size.width * 0.35f, size.height * 0.2f)
+            lineTo(size.width * 0.68f, size.height * 0.5f)
+            lineTo(size.width * 0.35f, size.height * 0.8f)
+        }
+        drawPath(path, color = tint, style = stroke)
+    }
+}
+
+/** Clean segmented progress bar for multi-step flows (SOS & Onboarding). */
+@Composable
+fun StepProgressBar(
+    currentStep: Int,
+    totalSteps: Int,
+    modifier: Modifier = Modifier,
+) {
+    val colors = LocalTaptapColors.current
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        for (i in 1..totalSteps) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(5.dp)
+                    .background(
+                        color = if (i <= currentStep) colors.glow else colors.border,
+                        shape = RoundedCornerShape(999.dp),
+                    ),
+            )
         }
     }
 }
