@@ -43,6 +43,8 @@ class TranslationsTest {
             R.string.battery_guide_samsung_steps,
             R.string.battery_guide_stock_title,
             R.string.battery_guide_stock_steps,
+            R.string.soak_log_title,
+            R.string.soak_log_clear,
         )
 
         val unchangedAllowed = setOf(R.string.sos_button, R.string.home_disaster_mode)

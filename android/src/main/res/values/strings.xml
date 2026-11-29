@@ -159,6 +159,9 @@
     <string name="battery_guide_samsung_steps">1. Settings → Apps → Taptap → Battery → Unrestricted.\n2. Settings → Battery → Background usage limits → Never auto sleeping apps → add Taptap.</string>
     <string name="battery_guide_stock_title">Other Android phones</string>
     <string name="battery_guide_stock_steps">Settings → Apps → Taptap → App battery usage → Unrestricted (or Not optimized).</string>
+    <string name="soak_log_title">Local relay battery log (device only)</string>
+    <string name="soak_log_summary">%1$d%% → %2$d%% over %3$d min (%4$s)</string>
+    <string name="soak_log_clear">Reset log</string>
 
     <!-- Accessibility content descriptions -->
     <string name="cd_settings">Open settings</string>

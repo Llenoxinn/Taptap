@@ -197,9 +197,17 @@ class MainActivity : AppCompatActivity() {
                         onBack = { screen = Screen.Home },
                     )
 
-                    Screen.BatteryGuide -> BatteryGuideScreen(
-                        onBack = { screen = Screen.Settings },
-                    )
+                    Screen.BatteryGuide -> {
+                        var soakSummary by remember { mutableStateOf(app.soakBatteryLog.currentSummary()) }
+                        BatteryGuideScreen(
+                            soakSummary = soakSummary,
+                            onClearSoakLog = {
+                                app.soakBatteryLog.clear()
+                                soakSummary = null
+                            },
+                            onBack = { screen = Screen.Settings },
+                        )
+                    }
                 }
             }
         }

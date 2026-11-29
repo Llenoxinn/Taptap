@@ -28,9 +28,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.llenoxinn.taptap.android.R
+import io.github.llenoxinn.taptap.android.service.SoakBatterySummary
+import java.util.Locale
 
 @Composable
 fun BatteryGuideScreen(
+    soakSummary: SoakBatterySummary?,
+    onClearSoakLog: () -> Unit,
     onBack: () -> Unit,
 ) {
     val colors = LocalTaptapColors.current
@@ -81,6 +85,40 @@ fun BatteryGuideScreen(
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
             )
+        }
+
+        if (soakSummary != null) {
+            val rateText = soakSummary.drainPctPerHour?.let {
+                String.format(Locale.US, "%.1f%%/hr", it)
+            } ?: "—"
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(colors.surface, RoundedCornerShape(14.dp))
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.soak_log_title),
+                    color = colors.text,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Text(
+                    text = stringResource(
+                        R.string.soak_log_summary,
+                        soakSummary.startPct,
+                        soakSummary.latestPct,
+                        soakSummary.elapsedMinutes,
+                        rateText,
+                    ),
+                    color = colors.textMuted,
+                    fontSize = 15.sp,
+                )
+                TextButton(onClick = onClearSoakLog, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(text = stringResource(R.string.soak_log_clear), color = colors.glow, fontSize = 15.sp)
+                }
+            }
         }
 
         val guides = listOf(
