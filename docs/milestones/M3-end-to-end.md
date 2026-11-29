@@ -1,6 +1,6 @@
 # M3 — End-to-end (`supabase/` + Android uplink + `dashboard/`)
 
-**Status:** building 2026-11-25.
+**Status:** built 2026-11-25; automated checks pass (86 tests across Deno, Vitest, JVM, and Android); pending live Supabase deploy & hardware end-to-end check.
 **Reads first:** [AGENTS.md](../../AGENTS.md), [ARCHITECTURE.md](../../ARCHITECTURE.md) §2–§5, [DESIGN.md](../../DESIGN.md) §2, §5, [PLAN.md](../../PLAN.md) §4.
 
 ---
@@ -11,11 +11,11 @@ Connect the offline Nearby mesh to the responder dashboard end to end: any phone
 
 ## 2. Done when (acceptance checklist)
 
-- [ ] `supabase/migrations/20261125000000_m3_initial_schema.sql` defines `profiles` (hard-coded `pending` on sign-up), `senders`, `reports` (with PostGIS `location` trigger and responder update guard), `report_metrics` (no PII), `server_replies`, `pending_updates`, `intake_rate_log`, RLS policies, Realtime on `reports`, and nightly retention purge.
-- [ ] `deno test --allow-read supabase/functions/intake/intake_test.ts` passes against `mesh-core/src/test/resources/vectors/envelope-v1.txt` plus idempotency, UPDATE anti-spoofing, rate-limit, and 5-second undo-grace ACK tests.
-- [ ] Android `UplinkClient` + `UplinkCoordinator` upload `UplinkBatch` over validated networks and inject verified server `RECEIPT`/`ACK` envelopes into `MeshRuntime`, proven in `UplinkEndToEndTest`.
-- [ ] `dashboard/` (React + Vite + MapLibre GL + Supabase Auth/Realtime) displays permanent `TEST MODE` bar, pending-approval gate, priority-shaped pins, sorted queue (`Critical → Urgent → Info`, oldest first), `Show test reports` toggle (default off), one-click Acknowledge/Resolve/False with 5 s undo, and keyboard shortcuts (`j`/`k`/`a`).
-- [ ] `npm test` and `npm run build` inside `dashboard/`, `gradlew.bat test`, and `gradlew.bat :android:assembleDebug` all pass.
+- [x] `supabase/migrations/20261125000000_m3_initial_schema.sql` defines `profiles` (hard-coded `pending` on sign-up), `senders`, `reports` (with PostGIS `location` trigger and responder update guard), `report_metrics` (no PII), `server_replies`, `pending_updates`, `intake_rate_log`, RLS policies, Realtime on `reports`, and nightly retention purge.
+- [x] `deno test --allow-read supabase/functions/intake/intake_test.ts` passes against `mesh-core/src/test/resources/vectors/envelope-v1.txt` plus idempotency, UPDATE anti-spoofing, rate-limit, and 5-second undo-grace ACK tests.
+- [x] Android `UplinkClient` + `UplinkCoordinator` upload `UplinkBatch` over validated networks and inject verified server `RECEIPT`/`ACK` envelopes into `MeshRuntime`, proven in `UplinkEndToEndTest`.
+- [x] `dashboard/` (React + Vite + MapLibre GL + Supabase Auth/Realtime) displays permanent `TEST MODE` bar, pending-approval gate, priority-shaped pins, sorted queue (`Critical → Urgent → Info`, oldest first), `Show test reports` toggle (default off), one-click Acknowledge/Resolve/False with 5 s undo, and keyboard shortcuts (`j`/`k`/`a`).
+- [x] `npm test` and `npm run build` inside `dashboard/`, `gradlew.bat test`, and `gradlew.bat :android:assembleDebug` all pass.
 - [ ] Live Supabase deploy + end-to-end phone test (owner): offline Phone A → relay Phone B → Supabase → dashboard click Acknowledge → `"Help is coming."` shown on Phone A.
 
 ## 3. Scope boundaries (YAGNI)

@@ -2,6 +2,39 @@
 
 Newest entry first. One entry per work session (AGENTS.md W8).
 
+## 2026-11-25 (later) — M3 built
+
+- **Done:** M3 end-to-end stack (`supabase/`, Android uplink, `dashboard/`):
+  - **Supabase (`supabase/`):** initial PostGIS + RLS + retention migration
+    (`profiles` hard-coded `'pending'` on sign-up, `senders`, `reports` with location sync
+    and responder update guard, anonymous `report_metrics`, service-role `server_replies` /
+    `pending_updates` / `intake_rate_log`, `upsert_sos_report` RPC, Realtime on `reports`,
+    and `purge_expired_data()` scheduled via `pg_cron`). Installed Deno `2.9.6` locally and
+    implemented `/functions/v1/intake` (`verify_jwt = false`) verifying Ed25519 signatures,
+    opening `crypto_box_seal` payloads, enforcing rolling-hour rate limits, caching signed
+    `RECEIPT`s/`ACK`s, and holding `ACK` minting behind a 5 s Undo grace window.
+  - **Android (`android/`):** added `UplinkClient` (`HttpURLConnection`, base64 + 16-hex LE
+    `IdPrefix`), `UplinkCoordinator` (`ConnectivityManager` validated-network watcher + 30 s
+    loop + `MeshRuntime.activityPulse`), debug cleartext config, and `SettingsScreen`
+    intake URL/key configuration (en/fil/ceb). Added `UplinkEndToEndTest` proving offline
+    Phone A → Nearby → Phone B → `/intake` → `RECEIPT` & `ACK` → Nearby → Phone A.
+  - **Dashboard (`dashboard/`):** React 19 + Vite 8 + MapLibre GL 6 (OSM tiles, clustering,
+    priority-shaped markers) + `@supabase/supabase-js` with permanent `TEST MODE` banner,
+    magic-link + password fallback login, `"Waiting for approval"` pending screen, sorted
+    queue (`Critical → Urgent → Info`, oldest first), `Show test reports` toggle (off by
+    default), 1-click Acknowledge / Resolve / False with 5 s Undo, and `j`/`k`/`a` keys.
+- **Checks:** Deno `/intake` suite (`4 passed`), Dashboard Vitest (`3 passed`) + `vite build`,
+  and Gradle (`gradlew.bat test`: 79 passed across `mesh-core` 64, `crypto-jvm` 4,
+  `simulator` 4, `android` 7; `:android:assembleDebug` built `android-debug.apk` at
+  17,767,374 B); `mesh-core` still has 0 Android imports. W5 fresh-eyes review
+  (`flash_lite`) caught `dashboard/tsconfig.tsbuildinfo` tracked in git; added
+  `*.tsbuildinfo` to `.gitignore` and untracked it.
+- **Stopped at:** M3 implemented, verified, and committed locally (**not pushed** per G5);
+  ready for live Supabase project deploy and physical two-phone end-to-end test.
+- **Next:** Deploy `supabase/` migrations + `intake` Edge Function to a free Supabase
+  project, set `dashboard/.env`, test offline Phone A → online Phone B → dashboard → Phone A,
+  then start M4 (WorkManager auto-relay, 8 h soak test, and OEM battery-saver guide).
+
 ## 2026-11-25 — M2 built
 
 - **Done:** M2 Android citizen app (`:android` module on AGP 9.5.2 built-in Kotlin,
