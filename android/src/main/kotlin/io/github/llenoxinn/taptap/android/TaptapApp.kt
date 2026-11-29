@@ -9,7 +9,13 @@ import io.github.llenoxinn.taptap.android.db.TaptapDatabase
 import io.github.llenoxinn.taptap.android.mesh.AndroidLocationProvider
 import io.github.llenoxinn.taptap.android.mesh.MeshRuntime
 import io.github.llenoxinn.taptap.android.mesh.PrefsStore
+import io.github.llenoxinn.taptap.android.uplink.UplinkClient
+import io.github.llenoxinn.taptap.android.uplink.UplinkConfig
+import io.github.llenoxinn.taptap.android.uplink.UplinkCoordinator
 import io.github.llenoxinn.taptap.mesh.Clock
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -48,8 +54,30 @@ class TaptapApp : Application() {
         )
     }
 
+    private val appScope = CoroutineScope(Dispatchers.Default + SupervisorJob())
+
+    val uplinkCoordinator: UplinkCoordinator by lazy {
+        UplinkCoordinator(
+            runtime = meshRuntime,
+            client = UplinkClient(),
+            configProvider = {
+                val p = prefsStore.state.value
+                UplinkConfig(url = p.intakeUrl, anonKey = p.intakeApiKey)
+            },
+            hasValidatedInternet = { UplinkCoordinator.isInternetValidated(this) },
+            scope = appScope,
+        )
+    }
+
     private val _relayStatus = MutableStateFlow(RelayStatus())
     val relayStatus: StateFlow<RelayStatus> = _relayStatus.asStateFlow()
+
+    override fun onCreate() {
+        super.onCreate()
+        if (prefsStore.state.value.intakeUrl.isNotBlank()) {
+            uplinkCoordinator.start(this)
+        }
+    }
 
     fun updateRelayStatus(transform: (RelayStatus) -> RelayStatus) {
         _relayStatus.update(transform)

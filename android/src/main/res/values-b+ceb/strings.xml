@@ -135,6 +135,14 @@
     <string name="settings_privacy_about">Privacy ug mahitungod</string>
     <string name="settings_device_key">Key sa device: %1$s</string>
     <string name="settings_replay_onboarding">Tan-awa pag-usab ang pahimangno ug setup</string>
+    <string name="settings_uplink_title">Server uplink</string>
+    <string name="settings_uplink_url_hint">Intake URL (…/functions/v1/intake)</string>
+    <string name="settings_uplink_key_hint">Supabase anon key (opsyonal)</string>
+    <string name="settings_uplink_save_sync">I-save ug i-sync</string>
+    <string name="settings_uplink_syncing">Nag-upload…</string>
+    <string name="settings_uplink_last_sync">Katapusang sync %1$s (%2$d tubag)</string>
+    <string name="settings_uplink_not_set">Offline relay ra samtang walay intake URL.</string>
+    <string name="settings_uplink_error">Napakyas ang sync: %1$s</string>
 
     <!-- Accessibility content descriptions -->
     <string name="cd_settings">Ablihi ang mga setting</string>

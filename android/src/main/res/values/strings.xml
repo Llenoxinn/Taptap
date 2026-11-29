@@ -135,6 +135,14 @@
     <string name="settings_privacy_about">Privacy &amp; about</string>
     <string name="settings_device_key">Device key: %1$s</string>
     <string name="settings_replay_onboarding">Review safety notice &amp; setup</string>
+    <string name="settings_uplink_title">Server uplink</string>
+    <string name="settings_uplink_url_hint">Intake URL (…/functions/v1/intake)</string>
+    <string name="settings_uplink_key_hint">Supabase anon key (optional)</string>
+    <string name="settings_uplink_save_sync">Save &amp; sync now</string>
+    <string name="settings_uplink_syncing">Uploading…</string>
+    <string name="settings_uplink_last_sync">Last sync %1$s (%2$d replies)</string>
+    <string name="settings_uplink_not_set">Offline relay only until an intake URL is set.</string>
+    <string name="settings_uplink_error">Sync failed: %1$s</string>
 
     <!-- Accessibility content descriptions -->
     <string name="cd_settings">Open settings</string>

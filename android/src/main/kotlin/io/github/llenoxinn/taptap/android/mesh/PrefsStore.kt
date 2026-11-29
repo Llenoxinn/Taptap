@@ -12,6 +12,8 @@ data class UserPrefs(
     val darkTheme: Boolean = true,
     val householdSize: Int = 1,
     val relayDesired: Boolean = false,
+    val intakeUrl: String = "",
+    val intakeApiKey: String = "",
 )
 
 class PrefsStore(context: Context) {
@@ -31,6 +33,11 @@ class PrefsStore(context: Context) {
 
     fun setRelayDesired(desired: Boolean) = edit { putBoolean(KEY_RELAY_DESIRED, desired) }
 
+    fun setIntakeConfig(url: String, apiKey: String) = edit {
+        putString(KEY_INTAKE_URL, url.trim())
+        putString(KEY_INTAKE_KEY, apiKey.trim())
+    }
+
     private inline fun edit(block: SharedPreferences.Editor.() -> Unit) {
         prefs.edit().apply(block).apply()
         _state.value = read()
@@ -42,6 +49,8 @@ class PrefsStore(context: Context) {
         darkTheme = prefs.getBoolean(KEY_DARK, true),
         householdSize = prefs.getInt(KEY_HOUSEHOLD, 1).coerceIn(1, 255),
         relayDesired = prefs.getBoolean(KEY_RELAY_DESIRED, false),
+        intakeUrl = prefs.getString(KEY_INTAKE_URL, "") ?: "",
+        intakeApiKey = prefs.getString(KEY_INTAKE_KEY, "") ?: "",
     )
 
     private companion object {
@@ -51,5 +60,7 @@ class PrefsStore(context: Context) {
         const val KEY_DARK = "dark_theme"
         const val KEY_HOUSEHOLD = "household_size"
         const val KEY_RELAY_DESIRED = "relay_desired"
+        const val KEY_INTAKE_URL = "intake_url"
+        const val KEY_INTAKE_KEY = "intake_api_key"
     }
 }
