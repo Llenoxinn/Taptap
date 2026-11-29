@@ -9,6 +9,7 @@ import io.github.llenoxinn.taptap.android.db.TaptapDatabase
 import io.github.llenoxinn.taptap.android.mesh.AndroidLocationProvider
 import io.github.llenoxinn.taptap.android.mesh.MeshRuntime
 import io.github.llenoxinn.taptap.android.mesh.PrefsStore
+import io.github.llenoxinn.taptap.android.service.AutoRelayScheduler
 import io.github.llenoxinn.taptap.android.uplink.UplinkClient
 import io.github.llenoxinn.taptap.android.uplink.UplinkConfig
 import io.github.llenoxinn.taptap.android.uplink.UplinkCoordinator
@@ -74,6 +75,7 @@ class TaptapApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        runCatching { AutoRelayScheduler.ensureScheduled(this) }
         if (prefsStore.state.value.intakeUrl.isNotBlank()) {
             uplinkCoordinator.start(this)
         }
