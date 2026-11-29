@@ -31,6 +31,7 @@ node_modules/
 dist/
 .vite/
 coverage/
+*.tsbuildinfo
 
 # Bulky assets — keep out of git (store source art elsewhere, commit exports only)
 *.psd
