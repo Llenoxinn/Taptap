@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  gradle:
+    name: Gradle (mesh-core, crypto-jvm, simulator, android)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Verify zero Android imports in mesh-core (P1)
+        run: |
+          if grep -rn "import android\." mesh-core/src; then
+            echo "ERROR: Android import found in mesh-core (violates P1)"
+            exit 1
+          fi
+
+      - name: Run Gradle tests
+        uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew test
+
+  dashboard:
+    name: Dashboard (Vitest + Vite build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+
+      - run: npm --prefix dashboard ci
+      - run: npm --prefix dashboard test
+      - run: npm --prefix dashboard run build
+
+  supabase:
+    name: Supabase /intake (Deno tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - run: deno test --allow-read supabase/functions/intake/intake_test.ts
