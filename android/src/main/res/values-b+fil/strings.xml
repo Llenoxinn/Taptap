@@ -15,6 +15,9 @@
     <string name="priority_short_critical">Kritikal</string>
     <string name="priority_short_urgent">Urgent</string>
     <string name="priority_short_info">Impor.</string>
+    <string name="priority_critical_desc">Naipit, malubhang nasugatan, o mabilis tumaas ang baha</string>
+    <string name="priority_urgent_desc">Kailangan ng rescue boat, paglikas, o may nawawalang kasama</string>
+    <string name="priority_info_desc">Baradong kalsada, kailangan ng pagkain/tubig/gamot, o ipapaalam na ligtas kayo</string>
     <string name="status_saved">Naka-save sa phone mo</string>
     <string name="status_ack">Naabot na. Parating na ang tulong.</string>
     <string name="relay_on">Nagpapasa ang Taptap</string>
@@ -34,7 +37,7 @@
     <!-- Onboarding -->
     <string name="onboarding_language_title">Piliin ang wika</string>
     <string name="onboarding_welcome_title">Kilalanin si Taptap</string>
-    <string name="onboarding_welcome_body">Ipinapasa ng Taptap ang iyong SOS sa bawat phone kahit walang signal.</string>
+    <string name="onboarding_welcome_body">Kapag bumagsak ang signal, ipinapasa ng Taptap ang SOS mo mula phone sa phone gamit ang Bluetooth at Wi-Fi hanggang makarating sa phone na may signal.</string>
     <string name="onboarding_test_title">Paalala sa test version</string>
     <string name="onboarding_i_understand">Naiintindihan ko</string>
     <string name="onboarding_permissions_title">Ibigay ang mga pahintulot bago ang sakuna</string>
@@ -48,7 +51,7 @@
     <string name="perm_allowed">Pinayagan</string>
     <string name="perm_not_now">Hindi muna</string>
     <string name="onboarding_battery_title">Panatilihing bukas ang pagpapasa</string>
-    <string name="onboarding_battery_body">Payagan ang Taptap na tumakbo nang walang limitasyon sa baterya para hindi huminto ang pagpapasa kapag patay ang screen.</string>
+    <string name="onboarding_battery_body">I-tap ang button sa ibaba at piliin ang Allow (o Unrestricted) para hindi patayin ng Android ang pagpapasa kapag naka-off ang screen.</string>
     <string name="onboarding_battery_open">Alisin ang limit sa baterya</string>
     <string name="onboarding_battery_already">Walang limit sa baterya</string>
     <string name="onboarding_household_title">Bilang ng tao sa bahay</string>
@@ -60,8 +63,9 @@
     <string name="home_relay_on_badge">Bukas ang Pagpapasa</string>
     <string name="home_relay_off_badge">Sarado ang Pagpapasa</string>
     <string name="home_im_safe">Ligtas ako</string>
+    <string name="home_sos_hint">I-tap nang isang beses — piliin lang ang lala at dami ng tao, hindi kailangang mag-type.</string>
     <string name="home_disaster_mode">Disaster Mode</string>
-    <string name="home_disaster_mode_hint">Nagpapasa ng mga SOS sa Bluetooth at Wi-Fi kahit walang signal.</string>
+    <string name="home_disaster_mode_hint">Nakikinig sa Bluetooth at Wi-Fi para ipasa ang mga SOS sa malapit na phone — kahit walang signal o load.</string>
     <string name="home_tap_to_inspect">I-tap para makita ang mga hawak na mensahe</string>
     <string name="home_view_last_sos">Tingnan ang status ng huling SOS</string>
     <string name="relay_channel_name">Serbisyo sa Pagpapasa ng SOS</string>
@@ -97,7 +101,7 @@
     <!-- Status screen -->
     <string name="status_screen_title">Status ng SOS</string>
     <string name="status_id_label">ID ng Mensahe: %1$s</string>
-    <string name="status_saved_detail">Nasa phone mo na, naghihintay ng kalapit na phone</string>
+    <string name="status_saved_detail">Ligtas na naka-save sa phone na ito. Panatilihing bukas ang Bluetooth para makuha ng malapit na phone.</string>
     <string name="status_passed_title">Naipasa na</string>
     <string name="status_passed_waiting">Naghihintay ng kalapit na phone</string>
     <plurals name="status_passed_count">
@@ -106,10 +110,11 @@
     </plurals>
     <string name="status_delivered_title">Nakarating sa mga rescuer</string>
     <string name="status_delivered_detail">Natanggap ang resibo ng server sa mesh</string>
-    <string name="status_delivered_waiting">Naghihintay ng phone na may signal</string>
-    <string name="status_ack_waiting">Naghihintay ng kumpirmasyon ng rescuer</string>
+    <string name="status_delivered_waiting">Nagpapasa-pasa pa sa mga phone. Magbeberde lang ito kapag may totoong resibo mula sa server.</string>
+    <string name="status_ack_waiting">Naghihintay ng totoong rescuer na pumindot ng Acknowledge sa dashboard.</string>
     <string name="status_ack_resolved">Minarkahang nalutas na ng rescuer.</string>
     <string name="status_ack_false">Minarkahang maling ulat ng rescuer.</string>
+    <string name="status_next_step_title">Ano ang dapat gawin ngayon</string>
     <string name="status_guidance">Panatilihing bukas ang Taptap at naka-charge ang phone. Lumikas sa mas mataas na lugar kung ligtas.</string>
 
     <!-- Carried store sheet -->

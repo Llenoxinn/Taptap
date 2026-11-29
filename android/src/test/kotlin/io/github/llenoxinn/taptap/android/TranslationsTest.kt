@@ -45,6 +45,11 @@ class TranslationsTest {
             R.string.battery_guide_stock_steps,
             R.string.soak_log_title,
             R.string.soak_log_clear,
+            R.string.home_sos_hint,
+            R.string.priority_critical_desc,
+            R.string.priority_urgent_desc,
+            R.string.priority_info_desc,
+            R.string.status_next_step_title,
         )
 
         val unchangedAllowed = setOf(R.string.sos_button, R.string.home_disaster_mode)

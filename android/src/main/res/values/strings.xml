@@ -15,6 +15,9 @@
     <string name="priority_short_critical">Critical</string>
     <string name="priority_short_urgent">Urgent</string>
     <string name="priority_short_info">Info</string>
+    <string name="priority_critical_desc">Trapped, badly injured, or floodwater rising fast</string>
+    <string name="priority_urgent_desc">Need rescue boat, evacuation, or reporting a missing person</string>
+    <string name="priority_info_desc">Blocked road, need food/water/medicine, or letting rescuers know you are safe</string>
     <string name="status_saved">Saved on your phone</string>
     <string name="status_ack">Help is coming.</string>
     <string name="relay_on">Taptap is relaying</string>
@@ -34,7 +37,7 @@
     <!-- Onboarding -->
     <string name="onboarding_language_title">Choose language</string>
     <string name="onboarding_welcome_title">Meet Taptap</string>
-    <string name="onboarding_welcome_body">Taptap passes your SOS phone to phone when there is no signal.</string>
+    <string name="onboarding_welcome_body">When cell towers fail, Taptap passes your SOS from phone to phone over Bluetooth and Wi-Fi until one phone reaches signal and sends it to rescuers.</string>
     <string name="onboarding_test_title">Test version warning</string>
     <string name="onboarding_i_understand">I understand</string>
     <string name="onboarding_permissions_title">Allow permissions before a storm</string>
@@ -48,7 +51,7 @@
     <string name="perm_allowed">Allowed</string>
     <string name="perm_not_now">Not now</string>
     <string name="onboarding_battery_title">Keep relay running</string>
-    <string name="onboarding_battery_body">Allow Taptap to run without battery restrictions so relaying does not stop when the screen is off.</string>
+    <string name="onboarding_battery_body">Tap the button below and choose Allow (or Unrestricted) so Android does not stop relaying when your screen turns off.</string>
     <string name="onboarding_battery_open">Turn off battery limits</string>
     <string name="onboarding_battery_already">Battery limits off</string>
     <string name="onboarding_household_title">People in your household</string>
@@ -60,8 +63,9 @@
     <string name="home_relay_on_badge">Relay ON</string>
     <string name="home_relay_off_badge">Relay OFF</string>
     <string name="home_im_safe">I\'m safe</string>
+    <string name="home_sos_hint">Tap once — choose urgency and people, no typing needed.</string>
     <string name="home_disaster_mode">Disaster Mode</string>
-    <string name="home_disaster_mode_hint">Passes SOS messages over Bluetooth and Wi-Fi without signal.</string>
+    <string name="home_disaster_mode_hint">Keeps Bluetooth and Wi-Fi listening to pass SOS messages to nearby phones — even with zero signal or load.</string>
     <string name="home_tap_to_inspect">Tap to view carried messages</string>
     <string name="home_view_last_sos">View latest SOS status</string>
     <string name="relay_channel_name">SOS Relay Service</string>
@@ -97,7 +101,7 @@
     <!-- Status screen -->
     <string name="status_screen_title">SOS Status</string>
     <string name="status_id_label">Message ID: %1$s</string>
-    <string name="status_saved_detail">In local store, waiting for nearby phones</string>
+    <string name="status_saved_detail">Stored safely on this phone. Keep Bluetooth on so nearby phones can pick it up.</string>
     <string name="status_passed_title">Passed on</string>
     <string name="status_passed_waiting">Waiting for nearby phones</string>
     <plurals name="status_passed_count">
@@ -106,10 +110,11 @@
     </plurals>
     <string name="status_delivered_title">Reached responders</string>
     <string name="status_delivered_detail">Server receipt received via mesh</string>
-    <string name="status_delivered_waiting">Waiting for a phone with signal</string>
-    <string name="status_ack_waiting">Waiting for responder acknowledgement</string>
+    <string name="status_delivered_waiting">Still hopping phone to phone. Turns green only when a real server receipt comes back.</string>
+    <string name="status_ack_waiting">Waiting for a human responder to tap Acknowledge on the dashboard.</string>
     <string name="status_ack_resolved">Marked resolved by responder.</string>
     <string name="status_ack_false">Marked false report by responder.</string>
+    <string name="status_next_step_title">What to do now</string>
     <string name="status_guidance">Keep Taptap open and your phone charged. Move to higher ground if safe.</string>
 
     <!-- Carried store sheet -->

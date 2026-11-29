@@ -15,6 +15,9 @@
     <string name="priority_short_critical">Kritikal</string>
     <string name="priority_short_urgent">Urgent</string>
     <string name="priority_short_info">Impor.</string>
+    <string name="priority_critical_desc">Naipit, grabeng nasamdan, o kusog nga nitaas ang baha</string>
+    <string name="priority_urgent_desc">Kinahanglan og rescue boat, pagbakwit, o naay nawala nga kauban</string>
+    <string name="priority_info_desc">Nababagan nga dalan, kinahanglan og pagkaon/tubig/tambal, o pagpahibalo nga luwas mo</string>
     <string name="status_saved">Na-save sa imong phone</string>
     <string name="status_ack">Naabot na. Padulong na ang tabang.</string>
     <string name="relay_on">Nagpasa ang Taptap</string>
@@ -34,7 +37,7 @@
     <!-- Onboarding -->
     <string name="onboarding_language_title">Pilia ang pinulongan</string>
     <string name="onboarding_welcome_title">Ilaila si Taptap</string>
-    <string name="onboarding_welcome_body">Ipasa sa Taptap ang imong SOS gikan sa phone ngadto sa laing phone bisan walay signal.</string>
+    <string name="onboarding_welcome_body">Kon mawala ang signal, ipasa sa Taptap ang imong SOS gikan sa usa ka phone ngadto sa lain gamit ang Bluetooth ug Wi-Fi hangtod maabot sa phone nga naay signal.</string>
     <string name="onboarding_test_title">Pahimangno sa test version</string>
     <string name="onboarding_i_understand">Nakasabot ko</string>
     <string name="onboarding_permissions_title">Ihatag ang mga pagtugot sa dili pa ang kalamidad</string>
@@ -48,7 +51,7 @@
     <string name="perm_allowed">Gitugotan</string>
     <string name="perm_not_now">Dili lang sa karon</string>
     <string name="onboarding_battery_title">Padayona ang pagpasa</string>
-    <string name="onboarding_battery_body">Tugoti ang Taptap nga modagan nga walay limitasyon sa baterya aron dili mohunong ang pagpasa kon mapalong ang screen.</string>
+    <string name="onboarding_battery_body">I-tap ang button sa ubos ug pilia ang Allow (o Unrestricted) aron dili palongon sa Android ang pagpasa kon mapalong ang screen.</string>
     <string name="onboarding_battery_open">Kuhaa ang limit sa baterya</string>
     <string name="onboarding_battery_already">Walay limit sa baterya</string>
     <string name="onboarding_household_title">Pila mo sa panimalay</string>
@@ -60,8 +63,9 @@
     <string name="home_relay_on_badge">Nagpasa ON</string>
     <string name="home_relay_off_badge">Nagpasa OFF</string>
     <string name="home_im_safe">Luwas ko</string>
+    <string name="home_sos_hint">I-tap og kausa — pilia lang ang kagrabe ug kadaghanon sa tawo, dili na kinahanglan mag-type.</string>
     <string name="home_disaster_mode">Disaster Mode</string>
-    <string name="home_disaster_mode_hint">Nagpasa og mga SOS pinaagi sa Bluetooth ug Wi-Fi bisan walay signal.</string>
+    <string name="home_disaster_mode_hint">Naminaw sa Bluetooth ug Wi-Fi aron ipasa ang mga SOS sa duol nga phone — bisan walay signal o load.</string>
     <string name="home_tap_to_inspect">I-tap aron makita ang mga gidala nga mensahe</string>
     <string name="home_view_last_sos">Tan-awa ang status sa pinakabag-ong SOS</string>
     <string name="relay_channel_name">Serbisyo sa Pagpasa sa SOS</string>
@@ -97,7 +101,7 @@
     <!-- Status screen -->
     <string name="status_screen_title">Status sa SOS</string>
     <string name="status_id_label">ID sa Mensahe: %1$s</string>
-    <string name="status_saved_detail">Naa na sa lokal nga store, nagpaabot sa duol nga phone</string>
+    <string name="status_saved_detail">Luwas nga na-save niining phone. Ipadayon nga abli ang Bluetooth aron makuha sa duol nga phone.</string>
     <string name="status_passed_title">Napasa na</string>
     <string name="status_passed_waiting">Nagpaabot sa duol nga phone</string>
     <plurals name="status_passed_count">
@@ -106,10 +110,11 @@
     </plurals>
     <string name="status_delivered_title">Nakaabot sa mga rescuer</string>
     <string name="status_delivered_detail">Nadawat ang resibo gikan sa server pinaagi sa mesh</string>
-    <string name="status_delivered_waiting">Nagpaabot sa phone nga naay signal</string>
-    <string name="status_ack_waiting">Nagpaabot sa kumpirmasyon sa rescuer</string>
+    <string name="status_delivered_waiting">Nagpasa-pasa pa sa mga phone. Moberde lang kini kon naay tinuod nga resibo gikan sa server.</string>
+    <string name="status_ack_waiting">Naghulat og tinuod nga rescuer nga mopindot og Acknowledge sa dashboard.</string>
     <string name="status_ack_resolved">Gimarkahan nga nasulbad na sa rescuer.</string>
     <string name="status_ack_false">Gimarkahan nga sayop nga report sa rescuer.</string>
+    <string name="status_next_step_title">Unsay buhaton karon</string>
     <string name="status_guidance">Padayona nga abli ang Taptap ug naka-charge ang phone. Balhin sa mas taas nga lugar kon luwas.</string>
 
     <!-- Carried store sheet -->
