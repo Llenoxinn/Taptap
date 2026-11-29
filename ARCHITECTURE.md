@@ -1,7 +1,6 @@
 # Taptap — Architecture
 
-Status: **design, pre-code.** When code disagrees with this file, fix one of them in the
-same commit.
+Status: **M1–M3 implemented (`mesh-core`, `android`, `supabase`, `dashboard`).** When code disagrees with this file, fix one of them in the same commit.
 
 ## 1. Components
 
@@ -107,9 +106,13 @@ Full ordered rule list with reject reasons: [M1 spec §6](docs/milestones/M1-mes
 
 ### 3.4 Uplink (any phone with internet)
 
-`POST /functions/v1/intake` with a batch of envelopes (base64 in JSON) plus the phone's
-summary list. Response: a `RECEIPT` per accepted envelope and every `ACK` the server holds
-for IDs in the summary. The phone injects those into its store so they flow back into the mesh.
+`POST /functions/v1/intake` (`verify_jwt = false`) accepts JSON:
+`{ "envelopes": ["<base64>", ...], "summary": ["<16-hex-prefix>", ...] }`
+where each summary prefix is the first 8 bytes of `msgId` (`bytes[0..7]`) in lowercase hex.
+Response (`200 OK`): `{ "envelopes": ["<base64>", ...] }`, containing one cached `RECEIPT`
+per accepted envelope and every cached `ACK` matching a prefix in `summary` (omitting replies
+already present in `summary`). The phone injects those through `Node.applyUplinkResult` so
+they flow back into the mesh.
 
 ### 3.5 Power
 
@@ -145,12 +148,14 @@ analysis of priority/timing.
 
 ## 5. Backend (Supabase)
 
-- `reports` — `msg_id uuid pk`, `sender_key bytea`, `priority smallint`, `created_at`,
-  `received_at`, `location geography(Point,4326)`, `accuracy_m`, `people`, `injured`,
+- `reports` — `msg_id uuid pk`, `msg_prefix bigint`, `sender_key bytea`, `priority smallint`, `created_at`,
+  `received_at`, `lat double precision`, `lon double precision`, `location geography(Point,4326)` (synced by trigger), `accuracy_m`, `people`, `injured`,
   `expires_at` (from the envelope), `flags`, `note`, `hops`, `is_test bool`,
   `status` (`new|acked|resolved|false`), `acked_at`, `acked_by`, `closed_at` (set when
   status becomes `resolved` or `false`).
 - `senders` — `sender_key pk`, `first_seen`, `report_count`, `flagged bool`.
+- `server_replies` — service-role cache of signed `RECEIPT` and `ACK` envelopes (`(ref_msg_id, kind, ack_status)` pk) so repeat uplinks return the exact same reply `msg_id` and suppress replies already in `summary`. `ACK` signing waits a 5 s grace window after responder action so dashboard Undo never leaks a premature `ACK` into the mesh.
+- `pending_updates` / `intake_rate_log` — service-role tables for out-of-order `UPDATE`s and rolling-hour per-`sender_key` rate limits (`≤ 5 SOS/h`, `≤ 10 UPDATE/h`).
 - `profiles` — `user_id pk → auth.users`, `role` (`pending|responder`, default `pending`),
   `created_at`. A trigger creates the row on sign-up and **hard-codes `role = 'pending'`**
   (it never reads sign-up metadata).
@@ -229,3 +234,6 @@ analysis of priority/timing.
 | 2026-11-24 | Device Ed25519 seed wrapped in Android Keystore AES-256-GCM (`noBackupFilesDir`); M2 test server keyring pinned from `envelope-v1.txt` public keys | Keeps device signing identity off backup and keeps server secret keys out of the APK (G4) |
 | 2026-11-24 | `ACCESS_COARSE_LOCATION` declared for all APIs; `BLUETOOTH_SCAN` and `NEARBY_WIFI_DEVICES` set `neverForLocation` | Android 12+ requires coarse alongside fine location, while Nearby relay works even if GPS permission is declined |
 | 2026-11-24 | App-level `outbox` and `outbox_peers` tables live in Room alongside `envelopes`/`tombstones` | Tracks unique peer relay count and verified `RECEIPT`/`ACK` timestamps separately from `MessageStore` |
+| 2026-11-25 | `/intake` wires 8-byte `IdPrefix` as 16 lowercase hex chars of `msgId[0..7]` (stored in Postgres as LE signed `bigint`) | Avoids JavaScript 53-bit integer precision loss while matching `IdPrefix.value` bit-for-bit |
+| 2026-11-25 | Server replies cached once per `(ref_msg_id, kind, ack_status)` in `server_replies`; `ACK` minting waits a 5 s Undo grace window | Ensures deterministic reply `msgId`s across polls and prevents a responder clicking Undo within 5 s from emitting a false `ACK` (P4) |
+| 2026-11-25 | Dashboard built on React 19, Vite 8, MapLibre GL 6 (OSM tiles), `@supabase/supabase-js` 2, Vitest 5 | MIT / BSD-3-Clause stack on ₱0 budget (P6) |

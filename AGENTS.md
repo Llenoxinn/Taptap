@@ -138,6 +138,9 @@ Gradle wrapper, JDK 21 toolchain (downloaded automatically). On Windows use `gra
 | Simulator | `gradlew.bat :simulator:run --args="--preset baseline --seeds 1-5"` |
 | Android unit tests | `gradlew.bat :android:testDebugUnitTest` |
 | Android debug APK | `gradlew.bat :android:assembleDebug` |
+| Backend Edge Function tests | `deno test --allow-read supabase/functions/intake/intake_test.ts` |
+| Dashboard tests | `npm --prefix dashboard test` |
+| Dashboard build | `npm --prefix dashboard run build` |
 | Build everything | `gradlew.bat build` |
 
 No separate linter yet (YAGNI); the compiler's `explicitApi()` check runs on `mesh-core` and `crypto-jvm`.
