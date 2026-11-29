@@ -67,7 +67,7 @@ object AutoRelayRunner {
         }
     }
 
-    private fun postNotification(context: Context, textRes: Int) {
+    internal fun postNotification(context: Context, textRes: Int) {
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
         val channel = NotificationChannel(
             CHANNEL_ID,
