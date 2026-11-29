@@ -4,6 +4,7 @@
 !.env.example
 *.keystore
 *.jks
+keystore.properties
 *.key
 *.pem
 *.p8
