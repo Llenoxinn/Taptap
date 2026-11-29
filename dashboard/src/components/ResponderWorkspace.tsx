@@ -24,6 +24,7 @@ interface UndoEntry {
 export function ResponderWorkspace({ repo, session, onSignOut }: ResponderWorkspaceProps) {
   const [reports, setReports] = useState<ReportRow[]>([]);
   const [showTest, setShowTest] = useState(false);
+  const [queueFilter, setQueueFilter] = useState<"all" | "unacked" | "critical">("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selectedIdRef = useRef<string | null>(null);
   const [criticalFlashId, setCriticalFlashId] = useState<string | null>(null);
@@ -36,10 +37,28 @@ export function ResponderWorkspace({ repo, session, onSignOut }: ResponderWorksp
     setSelectedId(id);
   };
 
-  const visibleReports = useMemo(
+  const baseReports = useMemo(
     () => filterAndSortReports(reports, showTest),
     [reports, showTest],
   );
+
+  const visibleReports = useMemo(() => {
+    if (queueFilter === "unacked") return baseReports.filter((r) => r.status === "new");
+    if (queueFilter === "critical") return baseReports.filter((r) => r.priority === 0);
+    return baseReports;
+  }, [baseReports, queueFilter]);
+
+  const kpi = useMemo(() => {
+    let critical = 0;
+    let urgent = 0;
+    let unacked = 0;
+    for (const r of baseReports) {
+      if (r.priority === 0) critical++;
+      if (r.priority === 1) urgent++;
+      if (r.status === "new") unacked++;
+    }
+    return { critical, urgent, unacked };
+  }, [baseReports]);
 
   useEffect(() => {
     let active = true;
@@ -193,20 +212,63 @@ export function ResponderWorkspace({ repo, session, onSignOut }: ResponderWorksp
         </section>
 
         <aside className="queue-section" aria-label="SOS Queue">
+          <div className="kpi-strip" aria-label="Queue summary">
+            <div className="kpi-cell kpi-critical">
+              <span className="kpi-value">{kpi.critical}</span>
+              <span className="kpi-label">Critical</span>
+            </div>
+            <div className="kpi-cell kpi-urgent">
+              <span className="kpi-value">{kpi.urgent}</span>
+              <span className="kpi-label">Urgent</span>
+            </div>
+            <div className="kpi-cell kpi-unacked">
+              <span className="kpi-value">{kpi.unacked}</span>
+              <span className="kpi-label">Unacked</span>
+            </div>
+          </div>
+
+          <div className="filter-bar" role="group" aria-label="Queue filter">
+            <button
+              type="button"
+              className={`filter-pill ${queueFilter === "all" ? "active" : ""}`}
+              aria-pressed={queueFilter === "all"}
+              onClick={() => setQueueFilter("all")}
+            >
+              All ({baseReports.length})
+            </button>
+            <button
+              type="button"
+              className={`filter-pill ${queueFilter === "unacked" ? "active" : ""}`}
+              aria-pressed={queueFilter === "unacked"}
+              onClick={() => setQueueFilter("unacked")}
+            >
+              Unacked ({kpi.unacked})
+            </button>
+            <button
+              type="button"
+              className={`filter-pill ${queueFilter === "critical" ? "active" : ""}`}
+              aria-pressed={queueFilter === "critical"}
+              onClick={() => setQueueFilter("critical")}
+            >
+              Critical ({kpi.critical})
+            </button>
+          </div>
+
           {visibleReports.length === 0 ? (
-            <p className="muted empty-queue">No SOS reports in queue.</p>
+            <p className="muted empty-queue">No SOS reports match this filter.</p>
           ) : (
             <ul className="queue-list">
               {visibleReports.map((r) => {
                 const isSelected = r.msg_id === selectedId;
                 const isFlash = r.msg_id === criticalFlashId;
                 const flags = decodeFlags(r.flags);
+                const priorityClass = r.priority === 0 ? "prio-0" : r.priority === 1 ? "prio-1" : "prio-2";
                 return (
                   <li
                     key={r.msg_id}
                     data-selected={isSelected ? "true" : "false"}
                     aria-current={isSelected ? "true" : undefined}
-                    className={`queue-row ${isSelected ? "selected" : ""} ${isFlash ? "critical-flash" : ""}`}
+                    className={`queue-row ${priorityClass} ${isSelected ? "selected" : ""} ${isFlash ? "critical-flash" : ""}`}
                     onClick={() => selectId(r.msg_id)}
                   >
                     <div className="row-top">
