@@ -1,6 +1,7 @@
 package io.github.llenoxinn.taptap.android.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,8 +25,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import io.github.llenoxinn.taptap.android.R
 import io.github.llenoxinn.taptap.android.service.SoakBatterySummary
@@ -59,6 +64,8 @@ fun BatteryGuideScreen(
             color = colors.text,
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold,
+            letterSpacing = (-0.015).em,
+            modifier = Modifier.semantics { heading() },
         )
 
         Text(
@@ -94,7 +101,8 @@ fun BatteryGuideScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(colors.surface, RoundedCornerShape(14.dp))
+                    .background(colors.surface, RoundedCornerShape(16.dp))
+                    .border(1.dp, colors.border, RoundedCornerShape(16.dp))
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -114,6 +122,7 @@ fun BatteryGuideScreen(
                     ),
                     color = colors.textMuted,
                     fontSize = 15.sp,
+                    style = TextStyle(fontFeatureSettings = "tnum"),
                 )
                 TextButton(onClick = onClearSoakLog, modifier = Modifier.heightIn(min = 48.dp)) {
                     Text(text = stringResource(R.string.soak_log_clear), color = colors.glow, fontSize = 15.sp)
@@ -134,7 +143,8 @@ fun BatteryGuideScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(colors.surface, RoundedCornerShape(14.dp))
+                    .background(colors.surface, RoundedCornerShape(16.dp))
+                    .border(1.dp, colors.border, RoundedCornerShape(16.dp))
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {

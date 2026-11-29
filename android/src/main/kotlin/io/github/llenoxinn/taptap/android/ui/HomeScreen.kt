@@ -1,8 +1,13 @@
 package io.github.llenoxinn.taptap.android.ui
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,13 +39,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import io.github.llenoxinn.taptap.android.R
 import io.github.llenoxinn.taptap.android.RelayStatus
@@ -86,10 +96,13 @@ fun HomeScreen(
                     color = colors.text,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
+                    letterSpacing = (-0.015).em,
+                    modifier = Modifier.semantics { heading() },
                 )
                 Row(
                     modifier = Modifier
                         .background(colors.surface, RoundedCornerShape(999.dp))
+                        .border(1.dp, colors.border, RoundedCornerShape(999.dp))
                         .padding(horizontal = 10.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -101,7 +114,7 @@ fun HomeScreen(
                             if (relayStatus.running) R.string.home_relay_on_badge else R.string.home_relay_off_badge,
                         ),
                         color = if (relayStatus.running) colors.glow else colors.textMuted,
-                        fontSize = 15.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                 }
@@ -111,27 +124,40 @@ fun HomeScreen(
                 onClick = onOpenSettings,
                 modifier = Modifier.size(48.dp).semantics { contentDescription = settingsDesc },
             ) {
-                Text(
-                    text = "⚙",
-                    color = colors.text,
-                    fontSize = 24.sp,
-                )
+                SettingsGearIcon(tint = colors.text)
             }
         }
 
-        // Center SOS button (>= 160dp, first TalkBack focus, no mascot)
+        // Center SOS button (>= 160dp, first TalkBack focus, 0.96 tactile press, no mascot)
         Column(
             modifier = Modifier.fillMaxWidth().padding(vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
+            val sosInteraction = remember { MutableInteractionSource() }
+            val sosPressed by sosInteraction.collectIsPressedAsState()
+            val sosScale by animateFloatAsState(
+                targetValue = if (sosPressed) 0.96f else 1f,
+                animationSpec = tween(durationMillis = 150),
+                label = "sosPressScale",
+            )
             Box(
                 modifier = Modifier
-                    .size(180.dp)
+                    .size(184.dp)
+                    .graphicsLayer {
+                        scaleX = sosScale
+                        scaleY = sosScale
+                    }
                     .clip(CircleShape)
                     .background(colors.critical)
+                    .border(4.dp, colors.critical.copy(alpha = 0.28f), CircleShape)
                     .semantics { traversalIndex = -1f }
-                    .clickable(onClick = onStartSos),
+                    .clickable(
+                        interactionSource = sosInteraction,
+                        indication = null,
+                        role = Role.Button,
+                        onClick = onStartSos,
+                    ),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -139,6 +165,7 @@ fun HomeScreen(
                     color = Color.White,
                     fontSize = 36.sp,
                     fontWeight = FontWeight.ExtraBold,
+                    letterSpacing = 0.04.em,
                 )
             }
 
@@ -161,7 +188,8 @@ fun HomeScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(colors.surface, RoundedCornerShape(14.dp))
+                    .background(colors.surface, RoundedCornerShape(16.dp))
+                    .border(1.dp, colors.border, RoundedCornerShape(16.dp))
                     .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -170,7 +198,7 @@ fun HomeScreen(
                     Text(
                         text = stringResource(R.string.home_disaster_mode),
                         color = colors.text,
-                        fontSize = 20.sp,
+                        fontSize = 19.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
@@ -179,7 +207,8 @@ fun HomeScreen(
                             else -> stringResource(R.string.home_disaster_mode_hint)
                         },
                         color = if (relayStatus.lowBattery) colors.urgent else colors.textMuted,
-                        fontSize = 16.sp,
+                        fontSize = 15.sp,
+                        lineHeight = 21.sp,
                     )
                 }
                 Switch(
@@ -192,9 +221,10 @@ fun HomeScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(16.dp))
                     .background(colors.surface)
-                    .clickable { showStoreSheet = true }
+                    .border(1.dp, colors.border, RoundedCornerShape(16.dp))
+                    .clickable(role = Role.Button) { showStoreSheet = true }
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
@@ -207,11 +237,12 @@ fun HomeScreen(
                     color = colors.text,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.SemiBold,
+                    style = TextStyle(fontFeatureSettings = "tnum"),
                 )
                 Text(
                     text = stringResource(R.string.home_tap_to_inspect),
                     color = colors.glow,
-                    fontSize = 16.sp,
+                    fontSize = 15.sp,
                 )
             }
 

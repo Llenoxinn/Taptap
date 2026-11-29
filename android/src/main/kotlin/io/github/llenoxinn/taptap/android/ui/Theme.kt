@@ -2,6 +2,7 @@ package io.github.llenoxinn.taptap.android.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -22,7 +23,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Fill
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -30,13 +34,18 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import io.github.llenoxinn.taptap.android.R
 import io.github.llenoxinn.taptap.mesh.Priority
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 
 data class TaptapColors(
     val bg: Color,
     val surface: Color,
+    val border: Color,
     val text: Color,
     val textMuted: Color,
     val glow: Color,
@@ -49,7 +58,8 @@ data class TaptapColors(
 
 val DarkTaptapColors = TaptapColors(
     bg = Color(0xFF0E1116),
-    surface = Color(0xFF1A1F27),
+    surface = Color(0xFF171C24),
+    border = Color(0xFF2A3342),
     text = Color(0xFFF2F4F7),
     textMuted = Color(0xFFA0A8B5),
     glow = Color(0xFFE8D44D),
@@ -61,8 +71,9 @@ val DarkTaptapColors = TaptapColors(
 )
 
 val LightTaptapColors = TaptapColors(
-    bg = Color(0xFFF7F9FC),
+    bg = Color(0xFFF5F7FB),
     surface = Color(0xFFFFFFFF),
+    border = Color(0xFFD4DDE8),
     text = Color(0xFF0E1116),
     textMuted = Color(0xFF475569),
     glow = Color(0xFF8A6D00),
@@ -81,12 +92,14 @@ private val TaptapTypography = Typography(
         fontWeight = FontWeight.Bold,
         fontSize = 26.sp,
         lineHeight = 32.sp,
+        letterSpacing = (-0.015).em,
     ),
     titleLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.SemiBold,
         fontSize = 22.sp,
         lineHeight = 28.sp,
+        letterSpacing = (-0.01).em,
     ),
     bodyLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,
@@ -167,27 +180,74 @@ fun PriorityShapeIcon(priority: Priority, tint: Color, modifier: Modifier = Modi
     }
 }
 
+/** Vector warning icon (replaces platform-inconsistent Unicode emoji). */
+@Composable
+fun WarningTriangleIcon(tint: Color, modifier: Modifier = Modifier.size(20.dp)) {
+    Canvas(modifier = modifier) {
+        val stroke = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+        val path = Path().apply {
+            moveTo(size.width * 0.5f, size.height * 0.1f)
+            lineTo(size.width * 0.92f, size.height * 0.88f)
+            lineTo(size.width * 0.08f, size.height * 0.88f)
+            close()
+        }
+        drawPath(path, color = tint, style = stroke)
+        drawLine(
+            color = tint,
+            start = Offset(size.width * 0.5f, size.height * 0.38f),
+            end = Offset(size.width * 0.5f, size.height * 0.62f),
+            strokeWidth = 2.dp.toPx(),
+            cap = StrokeCap.Round,
+        )
+        drawCircle(
+            color = tint,
+            radius = 1.25.dp.toPx(),
+            center = Offset(size.width * 0.5f, size.height * 0.75f),
+        )
+    }
+}
+
+/** Vector settings gear icon (replaces platform-inconsistent Unicode emoji). */
+@Composable
+fun SettingsGearIcon(tint: Color, modifier: Modifier = Modifier.size(24.dp)) {
+    Canvas(modifier = modifier) {
+        val cx = size.width / 2f
+        val cy = size.height / 2f
+        val strokePx = 2.dp.toPx()
+        val innerR = size.minDimension * 0.17f
+        val outerR = size.minDimension * 0.33f
+        val toothOuter = size.minDimension * 0.44f
+        drawCircle(color = tint, radius = innerR, center = Offset(cx, cy), style = Stroke(width = strokePx))
+        drawCircle(color = tint, radius = outerR, center = Offset(cx, cy), style = Stroke(width = strokePx))
+        for (i in 0 until 8) {
+            val angle = (i * 45.0) * PI / 180.0
+            val sx = cx + (outerR * cos(angle)).toFloat()
+            val sy = cy + (outerR * sin(angle)).toFloat()
+            val ex = cx + (toothOuter * cos(angle)).toFloat()
+            val ey = cy + (toothOuter * sin(angle)).toFloat()
+            drawLine(color = tint, start = Offset(sx, sy), end = Offset(ex, ey), strokeWidth = strokePx, cap = StrokeCap.Round)
+        }
+    }
+}
+
 @Composable
 fun TestWarningBanner(textResId: Int, modifier: Modifier = Modifier) {
     val colors = LocalTaptapColors.current
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(colors.surface, RoundedCornerShape(12.dp))
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .background(colors.surface, RoundedCornerShape(14.dp))
+            .border(1.dp, colors.border, RoundedCornerShape(14.dp))
+            .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        androidx.compose.material3.Text(
-            text = "⚠",
-            color = colors.glow,
-            fontSize = 20.sp,
-        )
+        WarningTriangleIcon(tint = colors.glow)
         androidx.compose.material3.Text(
             text = stringResource(textResId),
             color = colors.text,
-            fontSize = 16.sp,
-            lineHeight = 22.sp,
+            fontSize = 15.sp,
+            lineHeight = 21.sp,
         )
     }
 }
