@@ -48,6 +48,7 @@ fun SettingsScreen(
     onSetDarkTheme: (Boolean) -> Unit,
     onSetHouseholdSize: (Int) -> Unit,
     onSaveAndSyncUplink: (url: String, anonKey: String) -> Unit,
+    onOpenBatteryGuide: () -> Unit,
     onSendTestSos: () -> Unit,
     onReplayOnboarding: () -> Unit,
     onBack: () -> Unit,
@@ -131,7 +132,7 @@ fun SettingsScreen(
 
         // Battery optimisation
         OutlinedButton(
-            onClick = { PermissionsHelper.openBatteryExemption(context) },
+            onClick = onOpenBatteryGuide,
             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
         ) {
             Text(text = stringResource(R.string.settings_battery_guide), fontSize = 18.sp)

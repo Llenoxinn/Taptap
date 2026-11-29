@@ -144,6 +144,22 @@
     <string name="settings_uplink_not_set">Offline relay lang hanggang walang intake URL.</string>
     <string name="settings_uplink_error">Nabigo ang sync: %1$s</string>
 
+    <!-- Battery saver guide (M4) -->
+    <string name="battery_guide_title">Panatilihing bukas ang pagpapasa</string>
+    <string name="battery_guide_intro">Pinapatay ng ilang phone ang mga app sa background para makatipid ng baterya. Sundin ang gabay para sa brand ng phone mo para tuloy ang pagpapasa kahit patay ang screen.</string>
+    <string name="battery_guide_xiaomi_title">Xiaomi / Redmi / POCO (MIUI / HyperOS)</string>
+    <string name="battery_guide_xiaomi_steps">1. Settings → Apps → Manage apps → Taptap.\n2. I-on ang Autostart.\n3. Battery saver → No restrictions.\n4. I-lock ang Taptap sa Recents.</string>
+    <string name="battery_guide_oppo_title">Oppo / Realme (ColorOS / Realme UI)</string>
+    <string name="battery_guide_oppo_steps">1. Settings → Battery → Optimize battery use → Taptap → Don\'t optimize.\n2. App management → Taptap → Battery usage → payagan ang background activity at auto-launch.</string>
+    <string name="battery_guide_vivo_title">Vivo (Funtouch OS)</string>
+    <string name="battery_guide_vivo_steps">1. Settings → Battery → Background power consumption → Taptap → Don\'t restrict.\n2. iManager → App manager → Autostart → buksan para sa Taptap.</string>
+    <string name="battery_guide_infinix_title">Infinix / Tecno (XOS / HiOS)</string>
+    <string name="battery_guide_infinix_steps">1. Phone Master → Toolbox → Auto-start management → buksan para sa Taptap.\n2. Settings → Battery → Battery optimization → Taptap → Don\'t optimize.</string>
+    <string name="battery_guide_samsung_title">Samsung (One UI)</string>
+    <string name="battery_guide_samsung_steps">1. Settings → Apps → Taptap → Battery → Unrestricted.\n2. Settings → Battery → Background usage limits → Never auto sleeping apps → idagdag ang Taptap.</string>
+    <string name="battery_guide_stock_title">Ibang Android phone</string>
+    <string name="battery_guide_stock_steps">Settings → Apps → Taptap → App battery usage → Unrestricted (o Not optimized).</string>
+
     <!-- Accessibility content descriptions -->
     <string name="cd_settings">Buksan ang mga setting</string>
     <string name="cd_back">Bumalik</string>

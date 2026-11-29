@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.llenoxinn.taptap.android.db.OutboxEntity
 import io.github.llenoxinn.taptap.android.service.RelayService
+import io.github.llenoxinn.taptap.android.ui.BatteryGuideScreen
 import io.github.llenoxinn.taptap.android.ui.HomeScreen
 import io.github.llenoxinn.taptap.android.ui.OnboardingScreen
 import io.github.llenoxinn.taptap.android.ui.PermissionsHelper
@@ -34,6 +35,7 @@ sealed interface Screen {
     data class SosFlow(val draft: SosDraft, val startStep: Int) : Screen
     data class Status(val msgIdHex: String) : Screen
     data object Settings : Screen
+    data object BatteryGuide : Screen
 }
 
 class MainActivity : AppCompatActivity() {
@@ -167,6 +169,7 @@ class MainActivity : AppCompatActivity() {
                             app.uplinkCoordinator.start(this@MainActivity)
                             app.uplinkCoordinator.triggerNow()
                         },
+                        onOpenBatteryGuide = { screen = Screen.BatteryGuide },
                         onSendTestSos = {
                             scope.launch {
                                 val fix = app.locationProvider.lastKnownOrNull(app.meshRuntime.clock.now())
@@ -192,6 +195,10 @@ class MainActivity : AppCompatActivity() {
                         },
                         onReplayOnboarding = { screen = Screen.Onboarding },
                         onBack = { screen = Screen.Home },
+                    )
+
+                    Screen.BatteryGuide -> BatteryGuideScreen(
+                        onBack = { screen = Screen.Settings },
                     )
                 }
             }

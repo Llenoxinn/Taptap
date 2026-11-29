@@ -32,6 +32,17 @@ class TranslationsTest {
             R.string.home_im_safe,
             R.string.home_disaster_mode,
             R.string.home_disaster_mode_hint,
+            R.string.relay_auto_on,
+            R.string.relay_auto_failed,
+            R.string.battery_guide_title,
+            R.string.battery_guide_intro,
+            R.string.battery_guide_xiaomi_steps,
+            R.string.battery_guide_oppo_steps,
+            R.string.battery_guide_vivo_steps,
+            R.string.battery_guide_infinix_steps,
+            R.string.battery_guide_samsung_steps,
+            R.string.battery_guide_stock_title,
+            R.string.battery_guide_stock_steps,
         )
 
         val unchangedAllowed = setOf(R.string.sos_button, R.string.home_disaster_mode)

@@ -144,6 +144,22 @@
     <string name="settings_uplink_not_set">Offline relay only until an intake URL is set.</string>
     <string name="settings_uplink_error">Sync failed: %1$s</string>
 
+    <!-- Battery saver guide (M4) -->
+    <string name="battery_guide_title">Keep Taptap relaying</string>
+    <string name="battery_guide_intro">Some phones stop background apps to save battery. Follow the steps for your phone brand so Taptap keeps relaying when the screen is off.</string>
+    <string name="battery_guide_xiaomi_title">Xiaomi / Redmi / POCO (MIUI / HyperOS)</string>
+    <string name="battery_guide_xiaomi_steps">1. Settings → Apps → Manage apps → Taptap.\n2. Turn on Autostart.\n3. Battery saver → No restrictions.\n4. Lock Taptap in Recents.</string>
+    <string name="battery_guide_oppo_title">Oppo / Realme (ColorOS / Realme UI)</string>
+    <string name="battery_guide_oppo_steps">1. Settings → Battery → More settings → Optimize battery use → Taptap → Don\'t optimize.\n2. App management → Taptap → Battery usage → Allow background activity and Allow auto-launch.</string>
+    <string name="battery_guide_vivo_title">Vivo (Funtouch OS)</string>
+    <string name="battery_guide_vivo_steps">1. Settings → Battery → Background power consumption management → Taptap → Don\'t restrict.\n2. iManager → App manager → Autostart → enable Taptap.</string>
+    <string name="battery_guide_infinix_title">Infinix / Tecno (XOS / HiOS)</string>
+    <string name="battery_guide_infinix_steps">1. Phone Master → Toolbox → Auto-start management → enable Taptap.\n2. Settings → Battery → Battery optimization → Taptap → Don\'t optimize.</string>
+    <string name="battery_guide_samsung_title">Samsung (One UI)</string>
+    <string name="battery_guide_samsung_steps">1. Settings → Apps → Taptap → Battery → Unrestricted.\n2. Settings → Battery → Background usage limits → Never auto sleeping apps → add Taptap.</string>
+    <string name="battery_guide_stock_title">Other Android phones</string>
+    <string name="battery_guide_stock_steps">Settings → Apps → Taptap → App battery usage → Unrestricted (or Not optimized).</string>
+
     <!-- Accessibility content descriptions -->
     <string name="cd_settings">Open settings</string>
     <string name="cd_back">Go back</string>

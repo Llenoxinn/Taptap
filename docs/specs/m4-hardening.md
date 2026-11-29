@@ -18,7 +18,7 @@ Make Taptap's relay mode survive real-world blackouts and budget-phone battery s
 - [x] When the system clock moves backwards (`nowSec < signalLostSinceSec`), the policy resets the timestamp to `nowSec` and does not falsely trigger.
 - [x] `AutoRelayWorker` (`WorkManager`, 15 min periodic) persists `signalLostSinceSec`, starts `RelayService` + posts `relay_auto_on` when triggered, and posts `relay_auto_failed` if `ForegroundServiceStartNotAllowedException` (or `SecurityException`) is thrown.
 - [x] Once turned on (manual or auto), relaying stays on until the user turns it off.
-- [ ] In-app OEM battery-saver guide is reachable from Settings, with all user-facing strings in `en`, `fil`, and `ceb`.
+- [x] In-app OEM battery-saver guide is reachable from Settings, with all user-facing strings in `en`, `fil`, and `ceb`.
 - [ ] `docs/oem-battery-guide.md` documents per-brand steps and the 8-hour soak-test battery measurement checklist.
 
 ## Out of scope
@@ -32,6 +32,6 @@ Make Taptap's relay mode survive real-world blackouts and budget-phone battery s
 - [x] 1. TDD `AutoRelayPolicy` (pure Kotlin state machine + unit tests).
 - [x] 2. Add `androidx.work:work-runtime-ktx` + `work-testing` (Apache-2.0) and implement `AutoRelayWorker` + `AutoRelayScheduler` + `relay_auto_on`/`relay_auto_failed` notifications + Robolectric tests.
 - [x] 3. Wire `AutoRelayScheduler` in `TaptapApp.onCreate()` and persist `signalLostSinceSec` in `PrefsStore`.
-- [ ] 4. Add in-app OEM battery-saver guide screen (`BatteryGuideScreen.kt`) with `en`, `fil`, `ceb` strings + translation test.
+- [x] 4. Add in-app OEM battery-saver guide screen (`BatteryGuideScreen.kt`) with `en`, `fil`, `ceb` strings + translation test.
 - [ ] 5. Write `docs/oem-battery-guide.md` (OEM steps + 8 h soak-test checklist).
 - [ ] 6. Run full test suites (`gradlew.bat test`, `vitest`, `deno test`) and W5 fresh-eyes review.
