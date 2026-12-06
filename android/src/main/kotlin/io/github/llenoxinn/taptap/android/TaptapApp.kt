@@ -10,6 +10,7 @@ import io.github.llenoxinn.taptap.android.mesh.AndroidLocationProvider
 import io.github.llenoxinn.taptap.android.mesh.MeshRuntime
 import io.github.llenoxinn.taptap.android.mesh.PrefsStore
 import io.github.llenoxinn.taptap.android.service.AutoRelayScheduler
+import io.github.llenoxinn.taptap.android.service.SoakBatteryLog
 import io.github.llenoxinn.taptap.android.uplink.UplinkClient
 import io.github.llenoxinn.taptap.android.uplink.UplinkConfig
 import io.github.llenoxinn.taptap.android.uplink.UplinkCoordinator
@@ -33,6 +34,7 @@ data class RelayStatus(
 
 class TaptapApp : Application() {
     val prefsStore: PrefsStore by lazy { PrefsStore(this) }
+    val soakBatteryLog: SoakBatteryLog by lazy { SoakBatteryLog(this) }
     val database: TaptapDatabase by lazy { TaptapDatabase.open(this) }
     val crypto: SodiumAndroidCrypto by lazy { SodiumAndroidCrypto() }
     val locationProvider: AndroidLocationProvider by lazy { AndroidLocationProvider(this) }

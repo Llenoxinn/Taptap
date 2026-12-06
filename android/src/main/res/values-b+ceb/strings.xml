@@ -159,6 +159,9 @@
     <string name="battery_guide_samsung_steps">1. Settings → Apps → Taptap → Battery → Unrestricted.\n2. Settings → Battery → Background usage limits → Never auto sleeping apps → idugang ang Taptap.</string>
     <string name="battery_guide_stock_title">Ubang Android phone</string>
     <string name="battery_guide_stock_steps">Settings → Apps → Taptap → App battery usage → Unrestricted (o Not optimized).</string>
+    <string name="soak_log_title">Lokal nga log sa baterya (sa phone ra)</string>
+    <string name="soak_log_summary">%1$d%% → %2$d%% sulod sa %3$d min (%4$s)</string>
+    <string name="soak_log_clear">I-reset ang log</string>
 
     <!-- Accessibility content descriptions -->
     <string name="cd_settings">Ablihi ang mga setting</string>

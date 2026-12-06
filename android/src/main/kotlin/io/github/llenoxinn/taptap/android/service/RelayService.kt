@@ -41,6 +41,7 @@ class RelayService : LifecycleService() {
             if (level >= 0 && scale > 0) {
                 val pct = (level * 100) / scale
                 val low = pct < LOW_BATTERY_PCT
+                app.soakBatteryLog.recordSample(System.currentTimeMillis() / 1000L, pct)
                 app.updateRelayStatus { it.copy(lowBattery = low) }
                 driver?.setLowBattery(low)
             }
@@ -64,7 +65,11 @@ class RelayService : LifecycleService() {
         driver = sessionDriver
 
         registerBatteryReceiver()
-        val initialLow = readBatteryLow()
+        val initialPct = readBatteryPct()
+        if (initialPct != null) {
+            app.soakBatteryLog.recordStart(System.currentTimeMillis() / 1000L, initialPct)
+        }
+        val initialLow = initialPct != null && initialPct < LOW_BATTERY_PCT
         app.updateRelayStatus { it.copy(running = true, lowBattery = initialLow, lastError = null) }
         sessionDriver.setLowBattery(initialLow)
         sessionDriver.start()
@@ -94,6 +99,9 @@ class RelayService : LifecycleService() {
 
     override fun onDestroy() {
         started = false
+        readBatteryPct()?.let { pct ->
+            app.soakBatteryLog.recordSample(System.currentTimeMillis() / 1000L, pct)
+        }
         runCatching { unregisterReceiver(batteryReceiver) }
         driver?.stop()
         driverScope?.cancel()
@@ -161,10 +169,10 @@ class RelayService : LifecycleService() {
         ContextCompat.registerReceiver(this, batteryReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
     }
 
-    private fun readBatteryLow(): Boolean {
-        val mgr = getSystemService(BatteryManager::class.java) ?: return false
+    private fun readBatteryPct(): Int? {
+        val mgr = getSystemService(BatteryManager::class.java) ?: return null
         val pct = mgr.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
-        return pct in 0 until LOW_BATTERY_PCT
+        return pct.takeIf { it in 0..100 }
     }
 
     companion object {
