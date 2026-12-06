@@ -1,5 +1,6 @@
 package io.github.llenoxinn.taptap.android.ui
 
+import android.text.format.DateFormat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,10 +16,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -30,14 +36,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.llenoxinn.taptap.android.R
 import io.github.llenoxinn.taptap.android.mesh.UserPrefs
+import io.github.llenoxinn.taptap.android.uplink.UplinkSyncState
+import java.util.Date
 
 @Composable
 fun SettingsScreen(
     prefs: UserPrefs,
+    syncState: UplinkSyncState,
     deviceKeyPrefix: String,
     onSelectLanguage: (String) -> Unit,
     onSetDarkTheme: (Boolean) -> Unit,
     onSetHouseholdSize: (Int) -> Unit,
+    onSaveAndSyncUplink: (url: String, anonKey: String) -> Unit,
+    onOpenBatteryGuide: () -> Unit,
     onSendTestSos: () -> Unit,
     onReplayOnboarding: () -> Unit,
     onBack: () -> Unit,
@@ -45,6 +56,9 @@ fun SettingsScreen(
     val colors = LocalTaptapColors.current
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
+    var intakeUrl by remember(prefs.intakeUrl) { mutableStateOf(prefs.intakeUrl) }
+    var intakeKey by remember(prefs.intakeApiKey) { mutableStateOf(prefs.intakeApiKey) }
+    val timeFmt = DateFormat.getTimeFormat(context)
 
     Column(
         modifier = Modifier
@@ -118,7 +132,7 @@ fun SettingsScreen(
 
         // Battery optimisation
         OutlinedButton(
-            onClick = { PermissionsHelper.openBatteryExemption(context) },
+            onClick = onOpenBatteryGuide,
             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
         ) {
             Text(text = stringResource(R.string.settings_battery_guide), fontSize = 18.sp)
@@ -155,6 +169,61 @@ fun SettingsScreen(
                 ),
             ) {
                 Text(text = stringResource(R.string.settings_send_test_sos), fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+
+        // Server uplink (M3)
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(colors.surface, RoundedCornerShape(14.dp))
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.settings_uplink_title),
+                color = colors.text,
+                fontSize = 19.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
+            OutlinedTextField(
+                value = intakeUrl,
+                onValueChange = { intakeUrl = it },
+                label = { Text(stringResource(R.string.settings_uplink_url_hint), fontSize = 15.sp) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            OutlinedTextField(
+                value = intakeKey,
+                onValueChange = { intakeKey = it },
+                label = { Text(stringResource(R.string.settings_uplink_key_hint), fontSize = 15.sp) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            val syncStatusText = when {
+                syncState.syncing -> stringResource(R.string.settings_uplink_syncing)
+                syncState.lastError != null -> stringResource(R.string.settings_uplink_error, syncState.lastError)
+                syncState.lastSyncAt != null -> stringResource(
+                    R.string.settings_uplink_last_sync,
+                    timeFmt.format(Date(syncState.lastSyncAt * 1000L)),
+                    syncState.lastAcceptedReplies,
+                )
+                else -> stringResource(R.string.settings_uplink_not_set)
+            }
+            Text(
+                text = syncStatusText,
+                color = if (syncState.lastError != null) colors.critical else colors.textMuted,
+                fontSize = 15.sp,
+            )
+            Button(
+                onClick = { onSaveAndSyncUplink(intakeUrl, intakeKey) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = colors.info,
+                    contentColor = androidx.compose.ui.graphics.Color.White,
+                ),
+            ) {
+                Text(text = stringResource(R.string.settings_uplink_save_sync), fontSize = 18.sp, fontWeight = FontWeight.Bold)
             }
         }
 

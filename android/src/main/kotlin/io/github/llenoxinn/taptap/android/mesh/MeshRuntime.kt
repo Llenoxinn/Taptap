@@ -25,6 +25,9 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.random.Random
@@ -49,6 +52,8 @@ class MeshRuntime(
     private val envelopeDao = db.envelopeDao()
     private val scope = CoroutineScope(meshDispatcher + SupervisorJob())
     private var locationWatchJob: Job? = null
+    private val _activityPulse = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val activityPulse: SharedFlow<Unit> = _activityPulse.asSharedFlow()
 
     val node: Node = Node(
         crypto = crypto,
@@ -89,6 +94,7 @@ class MeshRuntime(
         )
         outboxDao.insert(entry)
         startLocationWatch()
+        _activityPulse.tryEmit(Unit)
         entry
     }
 
@@ -102,6 +108,7 @@ class MeshRuntime(
             val lat = fix.lat ?: return@withContext false
             val lon = fix.lon ?: return@withContext false
             outboxDao.updateLocation(msgIdHex, lat, lon, fix.accuracyM)
+            _activityPulse.tryEmit(Unit)
             true
         }
 
@@ -114,6 +121,10 @@ class MeshRuntime(
      * Nothing else in the app may mark Delivered (`receiptAt`) or Acknowledged (`ackAt`).
      */
     private fun onEnvelopeAccepted(env: Envelope) {
+        if (!env.kind.fromServer) {
+            _activityPulse.tryEmit(Unit)
+            return
+        }
         val refHex = env.refMsgId?.bytes?.toHexString() ?: return
         when (env.kind) {
             Kind.RECEIPT -> outboxDao.markReceipt(refHex, env.createdAt)

@@ -135,6 +135,30 @@
     <string name="settings_privacy_about">Privacy ug mahitungod</string>
     <string name="settings_device_key">Key sa device: %1$s</string>
     <string name="settings_replay_onboarding">Tan-awa pag-usab ang pahimangno ug setup</string>
+    <string name="settings_uplink_title">Server uplink</string>
+    <string name="settings_uplink_url_hint">Intake URL (…/functions/v1/intake)</string>
+    <string name="settings_uplink_key_hint">Supabase anon key (opsyonal)</string>
+    <string name="settings_uplink_save_sync">I-save ug i-sync</string>
+    <string name="settings_uplink_syncing">Nag-upload…</string>
+    <string name="settings_uplink_last_sync">Katapusang sync %1$s (%2$d tubag)</string>
+    <string name="settings_uplink_not_set">Offline relay ra samtang walay intake URL.</string>
+    <string name="settings_uplink_error">Napakyas ang sync: %1$s</string>
+
+    <!-- Battery saver guide (M4) -->
+    <string name="battery_guide_title">Ipadayon ang pagpasa sa Taptap</string>
+    <string name="battery_guide_intro">Gipalong sa ubang phone ang mga app sa background aron makatipid og baterya. Sunda ang mga lakang alang sa brand sa imong phone aron magpadayon ang pagpasa bisan og patay ang screen.</string>
+    <string name="battery_guide_xiaomi_title">Xiaomi / Redmi / POCO (MIUI / HyperOS)</string>
+    <string name="battery_guide_xiaomi_steps">1. Settings → Apps → Manage apps → Taptap.\n2. I-on ang Autostart.\n3. Battery saver → No restrictions.\n4. I-lock ang Taptap sa Recents.</string>
+    <string name="battery_guide_oppo_title">Oppo / Realme (ColorOS / Realme UI)</string>
+    <string name="battery_guide_oppo_steps">1. Settings → Battery → Optimize battery use → Taptap → Don\'t optimize.\n2. App management → Taptap → Battery usage → tugoti ang background activity ug auto-launch.</string>
+    <string name="battery_guide_vivo_title">Vivo (Funtouch OS)</string>
+    <string name="battery_guide_vivo_steps">1. Settings → Battery → Background power consumption → Taptap → Don\'t restrict.\n2. iManager → App manager → Autostart → ablihi alang sa Taptap.</string>
+    <string name="battery_guide_infinix_title">Infinix / Tecno (XOS / HiOS)</string>
+    <string name="battery_guide_infinix_steps">1. Phone Master → Toolbox → Auto-start management → ablihi alang sa Taptap.\n2. Settings → Battery → Battery optimization → Taptap → Don\'t optimize.</string>
+    <string name="battery_guide_samsung_title">Samsung (One UI)</string>
+    <string name="battery_guide_samsung_steps">1. Settings → Apps → Taptap → Battery → Unrestricted.\n2. Settings → Battery → Background usage limits → Never auto sleeping apps → idugang ang Taptap.</string>
+    <string name="battery_guide_stock_title">Ubang Android phone</string>
+    <string name="battery_guide_stock_steps">Settings → Apps → Taptap → App battery usage → Unrestricted (o Not optimized).</string>
 
     <!-- Accessibility content descriptions -->
     <string name="cd_settings">Ablihi ang mga setting</string>
