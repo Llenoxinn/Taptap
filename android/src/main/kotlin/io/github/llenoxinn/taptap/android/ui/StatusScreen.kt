@@ -5,9 +5,12 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,6 +18,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -58,7 +62,7 @@ fun StatusScreen(
             .safeDrawingPadding()
             .verticalScroll(rememberScrollState())
             .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -72,10 +76,11 @@ fun StatusScreen(
                 Text(
                     text = stringResource(R.string.sos_test_mode_tag),
                     color = colors.glow,
-                    fontSize = 16.sp,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
                         .background(colors.surface, RoundedCornerShape(999.dp))
+                        .border(1.dp, colors.glow.copy(alpha = 0.5f), RoundedCornerShape(999.dp))
                         .padding(horizontal = 12.dp, vertical = 6.dp),
                 )
             }
@@ -100,45 +105,14 @@ fun StatusScreen(
                 Text(
                     text = stringResource(R.string.status_id_label, outbox.msgIdHex.take(12)),
                     color = colors.textMuted,
-                    fontSize = 16.sp,
+                    fontSize = 15.sp,
+                    style = TextStyle(fontFeatureSettings = "tnum"),
                 )
             }
 
-            // 1. Saved
-            StatusStepRow(
-                reached = true,
-                accentColor = colors.glow,
-                title = stringResource(R.string.status_saved),
-                subtitle = stringResource(R.string.status_saved_detail),
-                timeText = formatTs(outbox.createdAt),
-            )
-
-            // 2. Passed on (local nearby peers only)
             val passedReached = outbox.passedCount > 0
-            StatusStepRow(
-                reached = passedReached,
-                accentColor = colors.glow,
-                title = if (passedReached) {
-                    pluralStringResource(R.plurals.status_passed_count, outbox.passedCount, outbox.passedCount)
-                } else {
-                    stringResource(R.string.status_passed_title)
-                },
-                subtitle = if (passedReached) null else stringResource(R.string.status_passed_waiting),
-                timeText = formatTs(outbox.passedAt),
-            )
-
             // 3. Delivered — ONLY when verified server RECEIPT (or ACK) exists (Rule P4)
             val delivered = outbox.isDelivered
-            StatusStepRow(
-                reached = delivered,
-                accentColor = colors.ok,
-                title = stringResource(R.string.status_delivered_title),
-                subtitle = stringResource(
-                    if (delivered) R.string.status_delivered_detail else R.string.status_delivered_waiting,
-                ),
-                timeText = formatTs(outbox.receiptAt ?: outbox.ackAt),
-            )
-
             // 4. Acknowledged — ONLY when verified server ACK exists (Rule P4)
             val acked = outbox.ackAt != null
             val ackTitle = when (outbox.ackStatus) {
@@ -148,28 +122,84 @@ fun StatusScreen(
                 else -> stringResource(R.string.status_ack_waiting)
             }
             val ackColor = if (outbox.ackStatus == AckStatus.FALSE.ordinal) colors.urgent else colors.ok
-            StatusStepRow(
-                reached = acked,
-                accentColor = ackColor,
-                title = ackTitle,
-                subtitle = null,
-                timeText = formatTs(outbox.ackAt),
+
+            Column(modifier = Modifier.fillMaxWidth()) {
+                TimelineStepRow(
+                    reached = true,
+                    nextReached = passedReached,
+                    isLast = false,
+                    accentColor = colors.glow,
+                    title = stringResource(R.string.status_saved),
+                    subtitle = stringResource(R.string.status_saved_detail),
+                    timeText = formatTs(outbox.createdAt),
+                )
+                TimelineStepRow(
+                    reached = passedReached,
+                    nextReached = delivered,
+                    isLast = false,
+                    accentColor = colors.glow,
+                    title = if (passedReached) {
+                        pluralStringResource(R.plurals.status_passed_count, outbox.passedCount, outbox.passedCount)
+                    } else {
+                        stringResource(R.string.status_passed_title)
+                    },
+                    subtitle = if (passedReached) null else stringResource(R.string.status_passed_waiting),
+                    timeText = formatTs(outbox.passedAt),
+                )
+                TimelineStepRow(
+                    reached = delivered,
+                    nextReached = acked,
+                    isLast = false,
+                    accentColor = colors.ok,
+                    title = stringResource(R.string.status_delivered_title),
+                    subtitle = stringResource(
+                        if (delivered) R.string.status_delivered_detail else R.string.status_delivered_waiting,
+                    ),
+                    timeText = formatTs(outbox.receiptAt ?: outbox.ackAt),
+                )
+                TimelineStepRow(
+                    reached = acked,
+                    nextReached = false,
+                    isLast = true,
+                    accentColor = ackColor,
+                    title = ackTitle,
+                    subtitle = null,
+                    timeText = formatTs(outbox.ackAt),
+                )
+            }
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(colors.surface, RoundedCornerShape(16.dp))
+                .border(1.dp, colors.border, RoundedCornerShape(16.dp))
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.status_next_step_title),
+                color = colors.glow,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                text = stringResource(R.string.status_guidance),
+                color = colors.text,
+                fontSize = 16.sp,
+                lineHeight = 23.sp,
             )
         }
 
-        Spacer(Modifier.height(4.dp))
-        Text(
-            text = stringResource(R.string.status_guidance),
-            color = colors.textMuted,
-            fontSize = 18.sp,
-        )
         TestWarningBanner(R.string.not_monitored)
     }
 }
 
 @Composable
-private fun StatusStepRow(
+private fun TimelineStepRow(
     reached: Boolean,
+    nextReached: Boolean,
+    isLast: Boolean,
     accentColor: Color,
     title: String,
     subtitle: String?,
@@ -179,20 +209,41 @@ private fun StatusStepRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(colors.surface, RoundedCornerShape(16.dp))
-            .border(1.dp, if (reached) accentColor.copy(alpha = 0.45f) else colors.border, RoundedCornerShape(16.dp))
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+            .height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Canvas(modifier = Modifier.size(18.dp)) {
-            if (reached) {
-                drawCircle(color = accentColor)
-            } else {
-                drawCircle(color = colors.textMuted, style = Stroke(width = 4f))
+        // Vertical timeline rail + node dot
+        Column(
+            modifier = Modifier.width(22.dp).fillMaxHeight(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Spacer(Modifier.height(18.dp))
+            Canvas(modifier = Modifier.size(16.dp)) {
+                if (reached) {
+                    drawCircle(color = accentColor)
+                } else {
+                    drawCircle(color = colors.textMuted, style = Stroke(width = 2.dp.toPx()))
+                }
+            }
+            if (!isLast) {
+                Box(
+                    modifier = Modifier
+                        .width(2.5.dp)
+                        .weight(1f)
+                        .background(if (nextReached) accentColor else colors.border),
+                )
             }
         }
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .padding(bottom = if (isLast) 0.dp else 12.dp)
+                .background(colors.surface, RoundedCornerShape(16.dp))
+                .border(1.dp, if (reached) accentColor.copy(alpha = 0.45f) else colors.border, RoundedCornerShape(16.dp))
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -201,22 +252,27 @@ private fun StatusStepRow(
                 Text(
                     text = title,
                     color = if (reached) colors.text else colors.textMuted,
-                    fontSize = 19.sp,
-                    fontWeight = if (reached) FontWeight.Bold else FontWeight.Normal,
+                    fontSize = 18.sp,
+                    fontWeight = if (reached) FontWeight.Bold else FontWeight.Medium,
                     modifier = Modifier.weight(1f),
                 )
                 if (reached && timeText != null) {
                     Text(
                         text = timeText,
                         color = colors.textMuted,
-                        fontSize = 15.sp,
+                        fontSize = 14.sp,
                         style = TextStyle(fontFeatureSettings = "tnum"),
                         modifier = Modifier.padding(start = 8.dp),
                     )
                 }
             }
             if (subtitle != null) {
-                Text(text = subtitle, color = colors.textMuted, fontSize = 16.sp)
+                Text(
+                    text = subtitle,
+                    color = colors.textMuted,
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp,
+                )
             }
         }
     }

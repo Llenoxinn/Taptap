@@ -62,6 +62,7 @@ fun OnboardingScreen(
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
+        StepProgressBar(currentStep = (step + 1).coerceIn(1, 7), totalSteps = 7)
         when (step) {
             0 -> {
                 Text(

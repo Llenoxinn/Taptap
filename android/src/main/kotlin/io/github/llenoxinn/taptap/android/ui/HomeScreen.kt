@@ -2,6 +2,7 @@ package io.github.llenoxinn.taptap.android.ui
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,12 +21,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
@@ -38,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.pluralStringResource
@@ -49,6 +51,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -78,10 +81,10 @@ fun HomeScreen(
             .background(colors.bg)
             .safeDrawingPadding()
             .verticalScroll(rememberScrollState())
-            .padding(20.dp),
+            .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        // Header: app name, relay status dot, Settings icon
+        // Header: app wordmark, live relay badge, vector settings icon
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -95,26 +98,30 @@ fun HomeScreen(
                     text = stringResource(R.string.app_name),
                     color = colors.text,
                     fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.ExtraBold,
                     letterSpacing = (-0.015).em,
                     modifier = Modifier.semantics { heading() },
                 )
                 Row(
                     modifier = Modifier
                         .background(colors.surface, RoundedCornerShape(999.dp))
-                        .border(1.dp, colors.border, RoundedCornerShape(999.dp))
+                        .border(
+                            width = 1.dp,
+                            color = if (relayStatus.running) colors.glow.copy(alpha = 0.5f) else colors.border,
+                            shape = RoundedCornerShape(999.dp),
+                        )
                         .padding(horizontal = 10.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     val dotColor = if (relayStatus.running) colors.glow else colors.textMuted
-                    Canvas(modifier = Modifier.size(10.dp)) { drawCircle(color = dotColor) }
+                    Canvas(modifier = Modifier.size(9.dp)) { drawCircle(color = dotColor) }
                     Text(
                         text = stringResource(
                             if (relayStatus.running) R.string.home_relay_on_badge else R.string.home_relay_off_badge,
                         ),
                         color = if (relayStatus.running) colors.glow else colors.textMuted,
-                        fontSize = 14.sp,
+                        fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                 }
@@ -128,11 +135,11 @@ fun HomeScreen(
             }
         }
 
-        // Center SOS button (>= 160dp, first TalkBack focus, 0.96 tactile press, no mascot)
+        // Hero SOS Stage: ambient radial halo, 192dp tactile SOS button, clear helper, "I'm safe" pill
         Column(
-            modifier = Modifier.fillMaxWidth().padding(vertical = 20.dp),
+            modifier = Modifier.fillMaxWidth().padding(vertical = 18.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(18.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             val sosInteraction = remember { MutableInteractionSource() }
             val sosPressed by sosInteraction.collectIsPressedAsState()
@@ -143,124 +150,167 @@ fun HomeScreen(
             )
             Box(
                 modifier = Modifier
-                    .size(184.dp)
-                    .graphicsLayer {
-                        scaleX = sosScale
-                        scaleY = sosScale
-                    }
-                    .clip(CircleShape)
-                    .background(colors.critical)
-                    .border(4.dp, colors.critical.copy(alpha = 0.28f), CircleShape)
-                    .semantics { traversalIndex = -1f }
-                    .clickable(
-                        interactionSource = sosInteraction,
-                        indication = null,
-                        role = Role.Button,
-                        onClick = onStartSos,
+                    .size(236.dp)
+                    .background(
+                        brush = Brush.radialGradient(
+                            colors = listOf(
+                                colors.critical.copy(alpha = if (colors.isDark) 0.24f else 0.14f),
+                                Color.Transparent,
+                            ),
+                        ),
+                        shape = CircleShape,
                     ),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    text = stringResource(R.string.sos_button),
-                    color = Color.White,
-                    fontSize = 36.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = 0.04.em,
-                )
+                Box(
+                    modifier = Modifier
+                        .size(192.dp)
+                        .graphicsLayer {
+                            scaleX = sosScale
+                            scaleY = sosScale
+                        }
+                        .clip(CircleShape)
+                        .background(colors.critical)
+                        .border(5.dp, Color.White.copy(alpha = 0.22f), CircleShape)
+                        .semantics { traversalIndex = -1f }
+                        .clickable(
+                            interactionSource = sosInteraction,
+                            indication = null,
+                            role = Role.Button,
+                            onClick = onStartSos,
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = stringResource(R.string.sos_button),
+                        color = Color.White,
+                        fontSize = 40.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 0.05.em,
+                    )
+                }
             }
+
+            Text(
+                text = stringResource(R.string.home_sos_hint),
+                color = colors.textMuted,
+                fontSize = 15.sp,
+                lineHeight = 21.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 12.dp),
+            )
 
             OutlinedButton(
                 onClick = onStartImSafe,
                 modifier = Modifier.heightIn(min = 52.dp),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(999.dp),
+                border = BorderStroke(1.5.dp, colors.info.copy(alpha = 0.65f)),
             ) {
+                CheckShieldIcon(tint = colors.info)
+                Spacer(Modifier.width(8.dp))
                 Text(
                     text = stringResource(R.string.home_im_safe),
                     color = colors.info,
-                    fontSize = 18.sp,
+                    fontSize = 17.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
         }
 
-        // Disaster mode card + carried count + latest SOS link + permanent Test banner
+        // Unified Relay Control Deck + Permanent Test Banner
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(colors.surface, RoundedCornerShape(16.dp))
-                    .border(1.dp, colors.border, RoundedCornerShape(16.dp))
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
-                    Text(
-                        text = stringResource(R.string.home_disaster_mode),
-                        color = colors.text,
-                        fontSize = 19.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Text(
-                        text = when {
-                            relayStatus.lowBattery -> stringResource(R.string.relay_low_battery)
-                            else -> stringResource(R.string.home_disaster_mode_hint)
-                        },
-                        color = if (relayStatus.lowBattery) colors.urgent else colors.textMuted,
-                        fontSize = 15.sp,
-                        lineHeight = 21.sp,
-                    )
-                }
-                Switch(
-                    checked = relayStatus.running,
-                    onCheckedChange = onToggleRelay,
-                    modifier = Modifier.heightIn(min = 48.dp),
-                )
-            }
-
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(18.dp))
                     .background(colors.surface)
-                    .border(1.dp, colors.border, RoundedCornerShape(16.dp))
-                    .clickable(role = Role.Button) { showStoreSheet = true }
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                    .border(1.dp, colors.border, RoundedCornerShape(18.dp)),
             ) {
-                Text(
-                    text = pluralStringResource(
-                        R.plurals.carrying_messages,
-                        carriedEnvelopes.size,
-                        carriedEnvelopes.size,
-                    ),
-                    color = colors.text,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    style = TextStyle(fontFeatureSettings = "tnum"),
-                )
-                Text(
-                    text = stringResource(R.string.home_tap_to_inspect),
-                    color = colors.glow,
-                    fontSize = 15.sp,
-                )
-            }
-
-            if (latestOutbox != null) {
-                Button(
-                    onClick = { onOpenStatus(latestOutbox.msgIdHex) },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = colors.surface,
-                        contentColor = colors.text,
-                    ),
-                    shape = RoundedCornerShape(14.dp),
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text(text = stringResource(R.string.home_view_last_sos), fontSize = 18.sp)
+                    Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                        Text(
+                            text = stringResource(R.string.home_disaster_mode),
+                            color = colors.text,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            text = if (relayStatus.lowBattery) {
+                                stringResource(R.string.relay_low_battery)
+                            } else {
+                                stringResource(R.string.home_disaster_mode_hint)
+                            },
+                            color = if (relayStatus.lowBattery) colors.urgent else colors.textMuted,
+                            fontSize = 14.sp,
+                            lineHeight = 20.sp,
+                        )
+                    }
+                    Switch(
+                        checked = relayStatus.running,
+                        onCheckedChange = onToggleRelay,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    )
+                }
+
+                HorizontalDivider(color = colors.border, thickness = 1.dp)
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(role = Role.Button) { showStoreSheet = true }
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = pluralStringResource(
+                                R.plurals.carrying_messages,
+                                carriedEnvelopes.size,
+                                carriedEnvelopes.size,
+                            ),
+                            color = colors.text,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            style = TextStyle(fontFeatureSettings = "tnum"),
+                        )
+                        Text(
+                            text = stringResource(R.string.home_tap_to_inspect),
+                            color = colors.glow,
+                            fontSize = 14.sp,
+                        )
+                    }
+                    ChevronRightIcon(tint = colors.textMuted)
+                }
+
+                if (latestOutbox != null) {
+                    HorizontalDivider(color = colors.border, thickness = 1.dp)
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable(role = Role.Button) { onOpenStatus(latestOutbox.msgIdHex) }
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.home_view_last_sos),
+                            color = colors.text,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        ChevronRightIcon(tint = colors.glow)
+                    }
                 }
             }
 
-            Spacer(Modifier.height(4.dp))
             TestWarningBanner(R.string.home_test_banner)
         }
     }

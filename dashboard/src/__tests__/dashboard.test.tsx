@@ -121,4 +121,26 @@ describe("Taptap Responder Dashboard", () => {
     expect(updateSpy.mock.calls[1][0]).toBe("r2");
     expect(updateSpy.mock.calls[1][1].status).toBe("new");
   });
+
+  it("filters queue via Unacked and Critical quick filter pills", async () => {
+    const { repo } = makeFakeRepo({
+      role: "responder",
+      reports: [
+        makeReport({ msg_id: "c1", priority: 0, status: "acked", note: "Acked critical" }),
+        makeReport({ msg_id: "u1", priority: 1, status: "new", note: "New urgent" }),
+        makeReport({ msg_id: "i1", priority: 2, status: "new", note: "New info" }),
+      ],
+    });
+
+    render(<App repo={repo} />);
+    await waitFor(() => expect(screen.getByText("Acked critical")).toBeTruthy());
+
+    fireEvent.click(screen.getByRole("button", { name: /Unacked \(2\)/i }));
+    await waitFor(() => expect(screen.queryByText("Acked critical")).toBeNull());
+    expect(screen.getByText("New urgent")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /Critical \(1\)/i }));
+    await waitFor(() => expect(screen.getByText("Acked critical")).toBeTruthy());
+    expect(screen.queryByText("New urgent")).toBeNull();
+  });
 });
