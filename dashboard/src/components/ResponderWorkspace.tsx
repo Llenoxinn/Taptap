@@ -167,7 +167,7 @@ export function ResponderWorkspace({ repo, session, onSignOut }: ResponderWorksp
       <header className="workspace-header">
         <div className="header-left">
           <h1>Taptap Queue</h1>
-          <span className="muted">{visibleReports.length} visible</span>
+          <span className="muted queue-count">{visibleReports.length} visible</span>
           <label className="toggle-label">
             <input
               type="checkbox"
@@ -185,7 +185,7 @@ export function ResponderWorkspace({ repo, session, onSignOut }: ResponderWorksp
         </div>
       </header>
 
-      {error && <div className="error-banner">{error}</div>}
+      {error && <div className="error-banner" role="alert">{error}</div>}
 
       <div className="workspace-split">
         <section className="map-section">
@@ -205,6 +205,7 @@ export function ResponderWorkspace({ repo, session, onSignOut }: ResponderWorksp
                   <li
                     key={r.msg_id}
                     data-selected={isSelected ? "true" : "false"}
+                    aria-current={isSelected ? "true" : undefined}
                     className={`queue-row ${isSelected ? "selected" : ""} ${isFlash ? "critical-flash" : ""}`}
                     onClick={() => selectId(r.msg_id)}
                   >
@@ -273,7 +274,7 @@ export function ResponderWorkspace({ repo, session, onSignOut }: ResponderWorksp
       </div>
 
       {undoEntry && (
-        <div className="undo-toast" role="status">
+        <div className="undo-toast" role="status" aria-live="polite">
           <span>{undoEntry.label}</span>
           <button type="button" className="btn-primary" onClick={() => void handleUndo()}>
             Undo

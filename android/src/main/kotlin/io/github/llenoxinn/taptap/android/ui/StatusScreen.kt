@@ -3,6 +3,7 @@ package io.github.llenoxinn.taptap.android.ui
 import android.text.format.DateFormat
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,8 +28,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import io.github.llenoxinn.taptap.android.R
 import io.github.llenoxinn.taptap.android.db.OutboxEntity
@@ -81,6 +86,8 @@ fun StatusScreen(
             color = colors.text,
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold,
+            letterSpacing = (-0.015).em,
+            modifier = Modifier.semantics { heading() },
         )
 
         if (outbox != null) {
@@ -172,7 +179,8 @@ private fun StatusStepRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(colors.surface, RoundedCornerShape(14.dp))
+            .background(colors.surface, RoundedCornerShape(16.dp))
+            .border(1.dp, if (reached) accentColor.copy(alpha = 0.45f) else colors.border, RoundedCornerShape(16.dp))
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -202,6 +210,7 @@ private fun StatusStepRow(
                         text = timeText,
                         color = colors.textMuted,
                         fontSize = 15.sp,
+                        style = TextStyle(fontFeatureSettings = "tnum"),
                         modifier = Modifier.padding(start = 8.dp),
                     )
                 }
